@@ -135,9 +135,7 @@ td.t small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(
 
 /* footer */
 footer{background:var(--ink);color:var(--paper);padding:72px 0 32px;margin-top:0}
-footer .big{font-size:clamp(48px,10vw,170px);font-weight:800;letter-spacing:-.06em;line-height:.85;text-decoration:none;display:block}
-footer .big i{font-family:var(--serif);font-weight:400;color:var(--butter)}
-footer .cols{display:flex;flex-wrap:wrap;gap:24px 64px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(251,242,237,.3)}
+footer .cols{display:flex;flex-wrap:wrap;gap:24px 64px;}
 footer .cols div{display:flex;flex-direction:column;gap:2px}footer .cols a{padding:6px 0;text-decoration:none}footer .cols a:hover{color:var(--butter)}
 footer .mono{color:var(--sage)}
 @media (prefers-reduced-motion:reduce){.hero-bg{display:none}.card{transition:none}html{scroll-behavior:auto}}

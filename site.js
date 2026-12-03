@@ -39,6 +39,14 @@ document.querySelectorAll('.poster img').forEach(function(img){
   c.parentElement.addEventListener('pointermove', function(e){ var r = c.getBoundingClientRect(); mx = (e.clientX-r.left)/r.width; my = (e.clientY-r.top)/r.height; });
 })();
 
+// Hero: rotating discipline word under the name.
+(function(){
+  var el = document.querySelector('.swap'); if(!el) return;
+  var words = (el.getAttribute('data-words')||'').split('|'), i = 0;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(function(){ i = (i+1)%words.length; el.textContent = words[i]; }, 1200);
+})();
+
 // Works + credits: filter chips. Reads #film / #animation / #documentary / #games from the URL.
 (function(){
   var chips = document.querySelectorAll('.chip'); if(!chips.length) return;

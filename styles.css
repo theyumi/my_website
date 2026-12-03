@@ -29,9 +29,11 @@ a{color:inherit}img{max-width:100%;display:block}
 .hero .btn.solid{background:var(--paper);color:var(--ink)}
 .hero .btn:hover{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 .hero .heard{border-top-color:rgba(251,242,237,.5)}
+.hero .hero-word{margin-top:18px;font-size:clamp(24px,2.6vw,34px);line-height:1.2}
+.swap{display:inline-block;font-family:var(--serif);font-style:italic;background:var(--butter);color:var(--ink);padding:0 .3em;border-radius:.2em;min-width:5.2em}
 .hero .hero-btns{margin-top:40px}
 .hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:48px}
-.hero h1{margin:18px 0 0;font-family:"Italiana",var(--serif);font-size:clamp(76px,17vw,260px);line-height:.9;letter-spacing:.01em;font-weight:400}
+.hero h1{margin:18px 0 0;font-family:"Italiana",var(--serif);font-size:clamp(60px,13vw,200px);line-height:.9;letter-spacing:.01em;font-weight:400}
 .hero h1 i{font-family:inherit;font-style:normal;font-weight:400;letter-spacing:inherit;padding-right:0}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:16px;background:transparent;color:var(--ink);cursor:pointer;font-family:var(--display)}

@@ -157,6 +157,9 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-3.jpg", alt: "Under the Thicket still: a pale moon rises over a misty hill and a lone tree" },
       { src: "images/under-the-thicket-still-elk.jpg", video: "images/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
+    tracks: [
+      { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A lush, jazz-style opening texture paints the beauty of the Montana landscape." },
+    ],
   },
   {
     slug: "flamingo-in-the-garden",

@@ -62,6 +62,7 @@ export const concertWorks: ConcertWork[] = [
     year: "2024",
     instrumentation: "for string quartet",
     note: "A rhythmically driving string quartet that leaves room for spontaneity and individual expression. Inspired by the freedom of jazz, the piece invites the violin and viola players to improvise and bring their own musical voices into the performance. It blends the structure of classical chamber music with the playful energy of improvisation.",
+    recordings: [{ kind: "youtube", src: "https://youtu.be/-5KGSN9z69c" }],
     scorePages: pages("echoes-of-improvisation", "Echoes of Improvisation", 5),
     musicStarts: 3,
     color: "#E7EAF4",

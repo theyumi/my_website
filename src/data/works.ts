@@ -236,7 +236,7 @@ export const works: Work[] = [
     kind: "documentary",
     format: "Documentary series",
     year: "2021",
-    details: "5 episodes · Netflix",
+    details: "5 episodes · Netflix · Bilibili",
     by: "Dir. Yi Chen",
     role: "Composer & Orchestrator",
     color: "#E8D4C6",

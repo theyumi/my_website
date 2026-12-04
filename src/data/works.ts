@@ -9,6 +9,7 @@ export interface Image {
   alt: string;
   width?: number;
   height?: number;
+  video?: string; // looping silent clip to play in place of the image (src is its first frame)
 }
 
 export interface Work {
@@ -140,7 +141,7 @@ export const works: Work[] = [
     details: "Fantasy · 5 min",
     by: "Dir. Caleb Worcester",
     color: "#EDE9BD",
-    poster: { src: "https://static.wixstatic.com/media/da8026_f96dc51ce574412d8228be90490120c7~mv2.png", alt: "Under the Thicket poster, animated short scored by composer Yusi Liu" },
+    poster: { src: "images/under-the-thicket-poster.jpg", width: 1280, height: 1600, alt: "Under the Thicket poster with festival laurels, including Best Animated Short at the Las Cruces International Film Festival, animated short scored by composer Yusi Liu" },
     description: "Under the Thicket (2024), animated short, Dir. Caleb Worcester. Original music by composer Yusi Liu. Winner: Best Animated Short, Las Cruces International Film Festival.",
     synopsis: "A ghost walks through an autumn forest with a mysterious cat for a guide, looking for the truth about who he used to be.",
     highlight: "The closing theme was recorded by the Czech National Symphony Orchestra. Collider named the film among the best animated shorts of the last five years.",
@@ -153,7 +154,7 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-1.jpg", alt: "Under the Thicket title card: a bird perched on a wooden sign in an autumn forest" },
       { src: "images/under-the-thicket-still-2.jpg", alt: "Under the Thicket still: the ghost walks through a sunlit autumn thicket" },
       { src: "images/under-the-thicket-still-3.jpg", alt: "Under the Thicket still: a pale moon rises over a misty hill and a lone tree" },
-      { src: "images/under-the-thicket-still-4.jpg", alt: "Under the Thicket still: a quiet forest pond framed by autumn leaves" },
+      { src: "images/under-the-thicket-still-elk.jpg", video: "images/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
   },
   {
@@ -251,6 +252,7 @@ export const works: Work[] = [
     synopsis: "Five episodes on rice noodles: the humble bowl that feeds a country, and the cities, kitchens and homesick people behind it.",
     links: [
       { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },
+      { label: "Watch on Bilibili", href: "https://www.bilibili.com/bangumi/media/md28234881/" },
     ],
     stills: [
       { src: "images/my-wiggly-friend-still-1.jpg", alt: "My Wiggly Friend still: rows of small bowls of rice-noodle toppings seen from above" },

@@ -105,7 +105,12 @@ export const works: Work[] = [
       { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=zKropuTobL0" },
       { label: "Listen on Spotify", href: "https://open.spotify.com/track/1fHB0Mxx2WR747It7hcTNS" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_16da861bd7264e6186f5591c7a820a82~mv2.jpg", alt: "A Roadside Banquet still, music by Yusi Liu" },
+    stills: [
+      { src: "images/a-roadside-banquet-still-1.jpg", alt: "A Roadside Banquet still: children watch the family's roadside birthday banquet from across the road" },
+      { src: "images/a-roadside-banquet-still-2.jpg", alt: "A Roadside Banquet still: Mai stands by a feather duster at home while the adults eat" },
+      { src: "images/a-roadside-banquet-still-3.jpg", alt: "A Roadside Banquet behind the scenes: the cast and crew around the camera before a take" },
+      { src: "images/a-roadside-banquet-still-4.jpg", alt: "A Roadside Banquet still: the family gathers round the baby brother at his first-birthday table" },
+    ],
   },
   {
     slug: "paeonia",

@@ -1,9 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Laurel from '../components/Laurel.astro';
 import Poster from '../components/Poster.astro';
 import { getWork, workUrl } from '../data/works';
-import { laurels, winsFor } from '../data/laurels';
+import { winsFor } from '../data/laurels';
 
 // Cards in the "Selected scores" rail, in order.
 const featured = [
@@ -16,8 +15,6 @@ const featured = [
   'paeonia',
   'when-nets-become-hats',
 ].map(getWork);
-const homeLaurels = laurels.filter((l) => l.home).sort((a, b) => a.home! - b.home!);
-const totalWins = laurels.filter((l) => l.status === 'Winner').length;
 // Caption under a card: the number of wins, or the work's details when it has none.
 const caption = (slug: string, details: string) => {
   const wins = winsFor(slug);
@@ -86,11 +83,6 @@ const jsonLd = [
 <section><div class="wrap"><div class="kicker mono">Selected scores</div>
 <div class="headrow"><a class="btn" href="works.html">All works</a></div></div>
 <div class="rail" tabindex="0" aria-label="Featured projects">{featured.map((work) => <a class="card" href={workUrl(work)}><div class="mat" style={`--c:${work.color}`}><Poster work={work} /><div class="cap"><strong>{work.title}</strong><span class="mono">{work.format} · {work.year}</span><span class="laurelcount">{caption(work.slug, work.details)}</span></div></div></a>)}</div></section>
-
-<section style="background:var(--lilac);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)"><div class="wrap"><div class="kicker mono">Awards &amp; festivals</div>
-<div class="headrow"><h2>{totalWins} wins for films <i>she scored.</i></h2><a class="btn" href="awards.html">The full laurel wall</a></div>
-<p class="lede">From Best Sci-Fi at HollyShorts to Best New Director in Palermo, the films, series and games Yusi has scored keep getting noticed.</p>
-<div class="laurels">{homeLaurels.map((laurel) => <Laurel laurel={laurel} />)}</div></div></section>
 
 <section><div class="wrap"><div class="kicker mono">26 credits since 2019</div><h2>One composer, <i>four</i> worlds.</h2>
 <div class="disc"><a href="works.html#film" style="--c:#CDD5C6"><span class="n">14</span><span class="l">Film scores</span><span>Features, narrative shorts and VR, from Chaozhou pigeon lofts to desert planets.</span></a><a href="works.html#animation" style="--c:#EDE9BD"><span class="n">4</span><span class="l">Animation</span><span>Hand-drawn and 3D shorts where the music carries the story without a word.</span></a><a href="works.html#documentary" style="--c:#E8D4C6"><span class="n">5</span><span class="l">Documentary</span><span>Series for Netflix and Bilibili, and conservation films for WildAid.</span></a><a href="works.html#games" style="--c:#E7EAF4"><span class="n">3</span><span class="l">Game music</span><span>Looping, adaptive scores for indie games released on Steam.</span></a></div></div></section>

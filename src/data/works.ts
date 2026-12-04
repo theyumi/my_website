@@ -292,7 +292,6 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/0ON7lm3svJdUhRsfxQtSwc" },
       { label: "WildAid: No Net Left Behind", href: "https://wildaid.org/wildaids-no-net-left-behind-a-docuseries-unveiling-the-fight-against-ghost-nets-in-our-oceans/" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_2e4ae1cf402c4f6f905eb6c335d542c0~mv2.jpg", alt: "When Nets Become Hats still, music by Yusi Liu" },
   },
   {
     slug: "batsumaru",

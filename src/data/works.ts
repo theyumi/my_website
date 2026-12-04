@@ -259,10 +259,10 @@ export const works: Work[] = [
     year: "2021",
     details: "5 episodes · Netflix · Bilibili",
     by: "Dir. Yi Chen",
-    role: "Composer & Orchestrator",
+    role: "Orchestrator",
     color: "#E8D4C6",
-    poster: { src: "https://static.wixstatic.com/media/da8026_972daf94e41b48febe73316102f064d5~mv2.webp", alt: "My Wiggly Friend poster, documentary series scored by composer Yusi Liu" },
-    description: "My Wiggly Friend (2021), documentary series, Dir. Yi Chen. Original music by composer Yusi Liu.",
+    poster: { src: "https://static.wixstatic.com/media/da8026_972daf94e41b48febe73316102f064d5~mv2.webp", alt: "My Wiggly Friend poster, documentary series orchestrated by Yusi Liu" },
+    description: "My Wiggly Friend (2021), documentary series, Dir. Yi Chen. Orchestration by Yusi Liu.",
     synopsis: "Five episodes on rice noodles: the humble bowl that feeds a country, and the cities, kitchens and homesick people behind it.",
     links: [
       { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },

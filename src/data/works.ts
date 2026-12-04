@@ -232,10 +232,10 @@ export const works: Work[] = [
     year: "2024",
     details: "6 episodes · Bilibili Original",
     by: "Chief dir. Lu Qingyi (陆庆屹)",
-    role: "Composer & Orchestration",
+    role: "Orchestrator",
     color: "#EDE9BD",
-    poster: { src: "https://static.wixstatic.com/media/da8026_e4734a34bb5543ad9f7c9eae59569254~mv2.jpg", alt: "Life with Cats poster, documentary series scored by composer Yusi Liu" },
-    description: "Life with Cats (2024), documentary series, Chief dir. Lu Qingyi (陆庆屹). Original music by composer Yusi Liu.",
+    poster: { src: "https://static.wixstatic.com/media/da8026_e4734a34bb5543ad9f7c9eae59569254~mv2.jpg", alt: "Life with Cats poster, documentary series orchestrated by Yusi Liu" },
+    description: "Life with Cats (2024), documentary series, Chief dir. Lu Qingyi (陆庆屹). Orchestration by Yusi Liu.",
     synopsis: "Six true stories of people and the cats who keep them company, filmed across six provinces: a portrait of loneliness and attachment in a digital age.",
     highlight: "China's first documentary series about people and their cats. More than 110 million plays on Bilibili, where viewers rate it 9.8.",
     links: [

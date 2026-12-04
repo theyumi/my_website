@@ -104,7 +104,7 @@ export const works: Work[] = [
     synopsis: "China, 2016, just after the one-child policy ends. At her baby brother's first birthday party, eleven-year-old Mai finds out her parents never wanted a daughter, and starts turning into a feather duster.",
     highlight: "Played a dozen Oscar-qualifying festivals, aired on KCET/PBS and screened in the American Pavilion showcase at Cannes 2024.",
     links: [
-      { label: "Watch the film", href: "https://watch.afi.com/movie/a-roadside-banquet" },
+      { label: "Watch on AFI", href: "https://watch.afi.com/movie/a-roadside-banquet" },
       { label: "Listen on Spotify", href: "https://open.spotify.com/track/1fHB0Mxx2WR747It7hcTNS" },
     ],
     stills: [

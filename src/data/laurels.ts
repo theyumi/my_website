@@ -1,0 +1,60 @@
+// Every award, nomination, selection and press mention, in the order shown on
+// the awards page. Each work page shows its own; `home` picks the laurels on
+// the front page and sets their order there.
+
+export type Status = 'Winner' | 'Nominee' | 'Selection' | 'Platform' | 'Press';
+
+export interface Laurel {
+  work: string; // slug of the work in works.ts
+  status: Status;
+  award: string;
+  festival: string;
+  href: string; // festival or press source
+  home?: number; // position on the front page
+}
+
+export const laurelsFor = (slug: string) => laurels.filter((l) => l.work === slug);
+
+export const winsFor = (slug: string) =>
+  laurelsFor(slug).filter((l) => l.status === 'Winner').length;
+
+export const laurels: Laurel[] = [
+  { work: "our-home", status: "Winner", award: "Best New Director", festival: "Palermo Independent International Film Festival, Italy", href: "http://iguangming.sznews.com/content/2025-08/07/content_31655635.htm", home: 3 },
+  { work: "our-home", status: "Winner", award: "Best Asian Director", festival: "Moscow Asian Film Festival", href: "http://iguangming.sznews.com/content/2025-05/08/content_31561576.htm" },
+  { work: "our-home", status: "Winner", award: "Best Emerging Director", festival: "Sweden International Film Festival", href: "https://www.chaozhou.gov.cn/ywdt/czyw/content/post_3953806.html" },
+  { work: "our-home", status: "Winner", award: "Best First Feature Director", festival: "Toronto Independent Film Festival", href: "https://baike.baidu.com/item/%E5%90%B4%E4%BD%B3/64778871" },
+  { work: "a-roadside-banquet", status: "Winner", award: "Best Student Film", festival: "Durban International Film Festival 2023", href: "https://ccadiff.ukzn.ac.za/durban-international-film-festival-announces-2023-awards-winners/", home: 2 },
+  { work: "a-roadside-banquet", status: "Winner", award: "Best Film", festival: "Cine Gear Expo Film Competition 2023", href: "https://www.imdb.com/event/ev0008444/2023/1/" },
+  { work: "a-roadside-banquet", status: "Winner", award: "Award winner", festival: "Macau International Shorts Film Festival", href: "https://www.moviemaker.com/nfmla-infocus-asian-cinema-infocus-immigration/" },
+  { work: "paeonia", status: "Winner", award: "Best Sci-Fi", festival: "HollyShorts Film Festival 2024", href: "https://www.hollyshorts.com/news/announcing-the-2024-hollyshorts-award-winners", home: 1 },
+  { work: "under-the-thicket", status: "Winner", award: "Best Animated Short", festival: "Las Cruces International Film Festival", href: "https://www.calebworcester.com/underthethicket", home: 4 },
+  { work: "dive-into-the-blue", status: "Winner", award: "Film of the Month", festival: "Top Shorts, July 2023", href: "https://www.topshorts.net/post/july-2023" },
+  { work: "dive-into-the-blue", status: "Winner", award: "Best Narrative Film", festival: "Top Shorts, July 2023", href: "https://www.topshorts.net/post/july-2023" },
+  { work: "dive-into-the-blue", status: "Winner", award: "Best Drama", festival: "Top Shorts, July 2023", href: "https://www.topshorts.net/post/july-2023" },
+  { work: "tulpa", status: "Winner", award: "Best Short Film", festival: "Los Angeles Film Awards", href: "https://film.sva.edu/alumni-blog-chun-chieh-wang/", home: 5 },
+  { work: "tulpa", status: "Winner", award: "Best LGBTQ+ Short Film", festival: "Tokyo International Short Film Festival", href: "https://film.sva.edu/alumni-blog-chun-chieh-wang/" },
+  { work: "tulpa", status: "Winner", award: "Winner", festival: "ROMA Short Film Festival", href: "https://film.sva.edu/alumni-blog-chun-chieh-wang/" },
+  { work: "flamingo-in-the-garden", status: "Winner", award: "Best Animation", festival: "Toronto Women Film Festival", href: "https://www.torontofilmmagazine.com/post/women-s-voices-at-the-toronto-women-film-festival", home: 6 },
+  { work: "flamingo-in-the-garden", status: "Winner", award: "Best Director", festival: "Animation Screenings Film Festival, 7th edition", href: "https://www.livescreeningsfilmfestival.com/event/the-7th-edition-animation" },
+  { work: "flamingo-in-the-garden", status: "Winner", award: "Outstanding Achievement, Animation Short", festival: "Indie Short Fest, April–May 2026", href: "https://indieshortfest.com/award-winners-april-may-2026/" },
+  { work: "our-home", status: "Nominee", award: "Best Foreign Language Film", festival: "Sweden International Film Festival", href: "https://view.inews.qq.com/a/20250507A091P100" },
+  { work: "a-roadside-banquet", status: "Nominee", award: "Best Narrative Short", festival: "Hawaii International Film Festival 2023", href: "https://www.imdb.com/event/ev0000315/2023/1/" },
+  { work: "a-roadside-banquet", status: "Nominee", award: "Best International Short, Drama", festival: "NewFilmmakers LA Awards", href: "https://variety.com/2025/film/news/newfilmmakers-la-nominees-jury-1236395681/" },
+  { work: "a-roadside-banquet", status: "Nominee", award: "Narrative Short", festival: "Seattle Asian American Film Festival 2024", href: "https://seattleaaff.org/2023-11/2024-saaff-awards/" },
+  { work: "a-roadside-banquet", status: "Nominee", award: "Young Director Award", festival: "YDA", href: "https://www.filmindependent.org/talent/peiqi-peng/" },
+  { work: "dive-into-the-blue", status: "Nominee", award: "Best of Fest", festival: "10th Annual Top Shorts 2024", href: "https://www.topshorts.net/post/10annual" },
+  { work: "tulpa", status: "Nominee", award: "Nominee", festival: "Tietê International Film Awards", href: "https://film.sva.edu/alumni-blog-chun-chieh-wang/" },
+  { work: "a-roadside-banquet", status: "Selection", award: "American Pavilion Showcase", festival: "Cannes 2024", href: "https://www.filmindependent.org/talent/peiqi-peng/" },
+  { work: "paeonia", status: "Selection", award: "Official Selection", festival: "AFI FEST 2023", href: "https://www.afi.com/press/afi-fest-2023-announces-full-festival-lineup/" },
+  { work: "under-the-thicket", status: "Selection", award: "Official Selection", festival: "Suzanne Awards (Blender Festival) 2024", href: "https://www.calebworcester.com/underthethicket" },
+  { work: "under-the-thicket", status: "Selection", award: "Official Selection", festival: "Kansas City Underground Film Festival 2024", href: "https://www.calebworcester.com/underthethicket" },
+  { work: "under-the-thicket", status: "Press", award: "Near-perfect animated shorts, No. 8", festival: "Collider", href: "https://collider.com/near-perfect-animated-short-films-last-5-years/" },
+  { work: "dive-into-the-blue", status: "Selection", award: "Shorts Program", festival: "Boston Asian American Film Festival 2024", href: "https://artsemerson.org/events/the-boston-asian-american-film-festival-shorts-program-2024/" },
+  { work: "tulpa", status: "Selection", award: "First Look 2023", festival: "Museum of the Moving Image, New York", href: "https://movingimage.org/event/love-life/" },
+  { work: "flamingo-in-the-garden", status: "Selection", award: "Official Selection", festival: "Athens Animfest 2026", href: "https://athensanimfest.eu/2026/en/movies/" },
+  { work: "flamingo-in-the-garden", status: "Selection", award: "Official Selection", festival: "Animation Block Party 2026, New York", href: "https://www.animationblock.com/2026" },
+  { work: "flamingo-in-the-garden", status: "Selection", award: "Official Selection", festival: "Feinaki Beijing Animation Week 2025", href: "https://feinaki.com/2025_en" },
+  { work: "life-with-cats", status: "Platform", award: "110M+ plays · rated 9.8", festival: "Bilibili Original Documentary", href: "https://www.bilibili.com/bangumi/play/ss72882" },
+  { work: "my-wiggly-friend", status: "Platform", award: "Streaming worldwide", festival: "Netflix", href: "https://www.netflix.com/title/81648415" },
+  { work: "batsumaru", status: "Selection", award: "Showcase line-up", festival: "Seattle Indies Expo 2022", href: "https://six.seattleindies.org/2022/" },
+];

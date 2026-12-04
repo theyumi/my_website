@@ -1,0 +1,20 @@
+---
+export type Section = 'works' | 'awards' | 'credits' | 'about' | 'contact';
+
+interface Props {
+  current?: Section; // highlighted in the menu
+}
+
+const { current } = Astro.props;
+const links: { section: Section; label: string }[] = [
+  { section: 'works', label: 'Works' },
+  { section: 'awards', label: 'Awards' },
+  { section: 'credits', label: 'Credits' },
+  { section: 'about', label: 'About' },
+];
+const here = (section: Section) => (section === current ? 'page' : undefined);
+---
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html">Yusi Liu<span>刘昱思 · COMPOSER</span></a>
+<nav class="nav" aria-label="Main">{links.map((l) => <a href={`${l.section}.html`} aria-current={here(l.section)}>{l.label}</a>)}<a class="cta" href="contact.html" aria-current={here('contact')}>Work with me</a></nav>
+</div></header>

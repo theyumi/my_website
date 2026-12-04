@@ -252,6 +252,7 @@ export const works: Work[] = [
     synopsis: "Five episodes on rice noodles: the humble bowl that feeds a country, and the cities, kitchens and homesick people behind it.",
     links: [
       { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },
+      { label: "Watch on Bilibili", href: "https://www.bilibili.com/bangumi/media/md28234881/" },
     ],
     stills: [
       { src: "images/my-wiggly-friend-still-1.jpg", alt: "My Wiggly Friend still: rows of small bowls of rice-noodle toppings seen from above" },

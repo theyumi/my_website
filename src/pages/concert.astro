@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { concertByYear, concertUrl } from '../data/concert';
+
+const pieces = concertByYear();
+const site = Astro.site!;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Concert works by Yusi Liu',
+    url: new URL('concert.html', site).href,
+    about: { '@id': `${site.href}#yusi` },
+    hasPart: pieces.map((piece) => ({
+      '@type': 'MusicComposition',
+      name: piece.title,
+      url: new URL(concertUrl(piece), site).href,
+    })),
+  },
+];
+---
+<Layout
+  title="Concert Works: Chamber, Orchestral & Jazz | Yusi Liu, Composer"
+  description="Concert music by composer Yusi Liu: chamber, orchestral and jazz works, with score excerpts and recordings."
+  current="concert"
+  jsonLd={jsonLd}
+>
+<section><div class="wrap"><div class="kicker mono">Concert</div>
+<h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Concert works <i>for the hall.</i></h1>
+{pieces.length > 0
+  ? <p class="lede">Music for the concert hall: chamber, orchestral and jazz writing. Each piece has its first score pages and a recording.</p>
+  : <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
+{pieces.length > 0 && <div class="rows" style="margin-top:48px">{pieces.map((piece) => <a class="row" href={concertUrl(piece)} style={piece.color && `--c:${piece.color}`}><span class="y mono">{piece.year}</span><span class="ti">{piece.title}{piece.zh && <small lang="zh">{piece.zh}</small>}</span><span class="ty mono">{piece.duration}</span><span class="di">{piece.instrumentation}</span></a>)}</div>}
+</div></section>
+</Layout>

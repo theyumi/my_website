@@ -38,8 +38,16 @@ function posterPeek(){
   });
 }
 
+// Links to a section on another page (works.html#more-credits, work-*.html#stills)
+// open at the top of the page; scroll to the section once the page is in.
+function jumpToHash(){
+  var id = decodeURIComponent(location.hash.slice(1)); if(!id) return;
+  var el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'instant'}); // a smooth scroll gets cut off here
+}
+
 document.addEventListener('astro:page-load', function(){
   posterFallback();
   filterChips();
   posterPeek();
+  jumpToHash();
 });

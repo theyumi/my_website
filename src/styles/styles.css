@@ -112,11 +112,43 @@ a.row:hover{background:var(--c,var(--butter))}
 .listen iframe.spotify{height:152px;border-radius:12px}
 .listen audio{width:100%}
 .listen figcaption{margin-top:8px;color:var(--soft)}
-.score{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
-.score a{display:block;aspect-ratio:17/22;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
-.score img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .4s}
-.score a:hover img{transform:scale(1.02)}
-@media (max-width:640px){.score{grid-template-columns:repeat(2,1fr)}}
+.soon{font-family:var(--serif);font-style:italic;font-size:24px;margin:14px 0 0;color:var(--soft)}
+/* score pages: shown at their own shape; click opens #lightbox (site.js) */
+.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;align-items:start}
+.score-row a{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.score-row a:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--c,var(--butter))}
+.score-row img{width:100%;height:auto;display:block}
+@media (max-width:760px){.score-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.score-row a{scroll-snap-align:start}}
+/* concert list */
+.pieces{margin-top:56px}
+.piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px 64px;align-items:start;border-top:1.5px solid var(--ink);padding:40px 0 72px}
+.piece.wide{grid-template-columns:minmax(0,1fr) minmax(0,560px)}
+.piece-text .y{display:block;margin-bottom:12px}
+.piece-text h2{margin:0;font-size:clamp(34px,4.6vw,64px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.piece-text h2 a{text-decoration:none}
+.piece-text h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.piece-text h2 small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:10px;color:var(--soft)}
+.piece-text .in{margin:18px 0 0;color:var(--soft)}
+.piece-text .pn{font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:16px 0 0;max-width:560px}
+.piece-text .go{display:inline-block;margin-top:28px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;background:var(--c);text-decoration:none;transition:background .2s,color .2s}
+.piece-text .go:hover{background:var(--ink);color:var(--paper)}
+.piece-page{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in;transform:rotate(1.5deg);box-shadow:8px 8px 0 var(--c);transition:transform .3s}
+.piece-page:hover{transform:rotate(0) translateY(-4px)}
+.piece-page img{width:100%;height:auto;display:block}
+@media (max-width:760px){.piece,.piece.wide{grid-template-columns:1fr}.piece-page{transform:none}}
+/* score page viewer */
+#lightbox{border:0;padding:0;margin:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;overflow:auto}
+#lightbox::backdrop{background:rgba(20,24,22,.9)}
+#lightbox[open]{display:flex;align-items:center;justify-content:center}
+#lightbox img{display:block;max-width:min(92vw,1100px);max-height:90vh;background:#fff;cursor:zoom-in;margin:auto}
+#lightbox.zoom{align-items:flex-start}
+#lightbox.zoom img{max-height:none;width:min(1500px,96vw);max-width:none;cursor:zoom-out;margin:2vh auto}
+#lightbox button{position:fixed;z-index:2;border:1.5px solid var(--paper);background:rgba(20,24,22,.6);color:var(--paper);border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer}
+#lightbox button:hover{background:var(--paper);color:var(--ink)}
+#lightbox .lb-x{top:16px;right:16px}
+#lightbox .lb-prev{left:16px;top:50%}
+#lightbox .lb-next{right:16px;top:50%}
+#lightbox .lb-cap{position:fixed;left:0;right:0;bottom:10px;text-align:center;color:var(--paper);margin:0;pointer-events:none}
 #peek{position:fixed;z-index:30;width:210px;pointer-events:none;opacity:0;transform:rotate(-4deg) scale(.9);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
 #peek.on{opacity:1;transform:rotate(-4deg) scale(1)}
 

@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { concertByYear, concertUrl } from '../data/concert';
+import { concertByYear, concertUrl, firstMusicPage } from '../data/concert';
 
 const pieces = concertByYear();
 const site = Astro.site!;
@@ -20,16 +20,22 @@ const jsonLd = [
 ];
 ---
 <Layout
-  title="Concert Works: Chamber, Orchestral & Jazz | Yusi Liu, Composer"
-  description="Concert music by composer Yusi Liu: chamber, orchestral and jazz works, with score excerpts and recordings."
+  title="Concert Works: Chamber, Orchestral & Percussion | Yusi Liu, Composer"
+  description="Concert music by composer Yusi Liu, with the opening pages of each score: string quartet, string orchestra, percussion trio and jazz trio."
   current="concert"
   jsonLd={jsonLd}
 >
 <section><div class="wrap"><div class="kicker mono">Concert</div>
 <h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Concert works <i>for the hall.</i></h1>
 {pieces.length > 0
-  ? <p class="lede">Music for the concert hall: chamber, orchestral and jazz writing. Each piece has its first score pages and a recording.</p>
+  ? <p class="lede">The first page of music from each score is below; click it to read up close. Open a piece for its recording and more of the score.</p>
   : <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
-{pieces.length > 0 && <div class="rows" style="margin-top:48px">{pieces.map((piece) => <a class="row" href={concertUrl(piece)} style={piece.color && `--c:${piece.color}`}><span class="y mono">{piece.year}</span><span class="ti">{piece.title}{piece.zh && <small lang="zh">{piece.zh}</small>}</span><span class="ty mono">{piece.duration}</span><span class="di">{piece.instrumentation}</span></a>)}</div>}
+<div class="pieces">{pieces.map((piece) => {
+  const page = firstMusicPage(piece);
+  return <article class:list={['piece', { wide: page.width > page.height }]} style={`--c:${piece.color}`}>
+<div class="piece-text"><span class="y mono">{piece.year}</span><h2><a href={concertUrl(piece)}>{piece.title}</a>{piece.dedication && <small>{piece.dedication}</small>}</h2><p class="in mono">{piece.instrumentation}</p>{piece.note && <p class="pn">{piece.note}</p>}<a class="go mono" href={concertUrl(piece)}>Listen &amp; full score →</a></div>
+<a class="piece-page" href={page.full} data-lightbox={piece.slug} data-cap={piece.title}><img src={page.src} width={page.width} height={page.height} alt={page.alt} loading="lazy" decoding="async"></a>
+</article>;
+})}</div>
 </div></section>
 </Layout>

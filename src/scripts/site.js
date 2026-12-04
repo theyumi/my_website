@@ -112,6 +112,40 @@ function scoreSwipe(){
   });
 }
 
+// Cues on a work page (the "Listen" section): one plays at a time; the slider
+// shows and sets the position.
+function trackPlayers(){
+  var tracks = document.querySelectorAll('.track'); if(!tracks.length) return;
+  var fmt = function(t){ t = Math.max(0, Math.round(t || 0)); return Math.floor(t/60) + ':' + ('0' + t%60).slice(-2); };
+  tracks.forEach(function(track){
+    var audio = track.querySelector('audio'), btn = track.querySelector('.tp');
+    var seek = track.querySelector('.seek'), clock = track.querySelector('.tc');
+    var name = track.querySelector('strong').textContent, dragging = false;
+    btn.addEventListener('click', function(){
+      if(audio.paused){
+        document.querySelectorAll('.track audio').forEach(function(a){ if(a !== audio) a.pause(); });
+        audio.play();
+      } else audio.pause();
+    });
+    audio.addEventListener('play', function(){ tracks.forEach(function(t){ t.classList.remove('on'); }); track.classList.add('playing', 'on'); btn.setAttribute('aria-label', 'Pause ' + name); });
+    audio.addEventListener('pause', function(){ track.classList.remove('playing'); btn.setAttribute('aria-label', 'Play ' + name); });
+    audio.addEventListener('timeupdate', function(){
+      if(!audio.duration) return;
+      if(!dragging) seek.value = Math.round(audio.currentTime / audio.duration * 1000);
+      clock.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
+    });
+    audio.addEventListener('ended', function(){ seek.value = 0; clock.textContent = audio.dataset.length; track.classList.remove('on'); });
+    seek.addEventListener('input', function(){
+      dragging = true;
+      var go = function(){ audio.currentTime = seek.value / 1000 * audio.duration; dragging = false; };
+      if(audio.duration) go();
+      else { audio.preload = 'metadata'; audio.addEventListener('loadedmetadata', go, { once: true }); audio.load(); }
+    });
+  });
+  // Stop the music when leaving the page.
+  document.addEventListener('astro:before-swap', function(){ tracks.forEach(function(t){ t.querySelector('audio').pause(); }); }, { once: true });
+}
+
 // Links to a section on another page (works.html#more-credits, work-*.html#stills)
 // open at the top of the page; scroll to the section once the page is in.
 function jumpToHash(){
@@ -125,5 +159,6 @@ document.addEventListener('astro:page-load', function(){
   posterPeek();
   scoreLightbox();
   scoreSwipe();
+  trackPlayers();
   jumpToHash();
 });

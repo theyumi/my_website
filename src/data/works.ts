@@ -203,6 +203,10 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/0ON7lm3svJdUhRsfxQtSwc" },
       { label: "WildAid: No Net Left Behind", href: "https://wildaid.org/wildaids-no-net-left-behind-a-docuseries-unveiling-the-fight-against-ghost-nets-in-our-oceans/" },
     ],
+    tracks: [
+      { title: "Fishing Season", src: "audio/when-nets-become-hats-fishing-season.m4a", length: "1:04", about: "The boat sets out and the fishermen get to work: rhythmic strings with strong accents, building to a big, dramatic ending." },
+      { title: "Sorting on the Raft", src: "audio/when-nets-become-hats-sorting-on-the-raft.m4a", length: "1:05", excerpt: "0:18–1:23", about: "Minimalist and driving: the orchestra locks into a rhythm that pushes the picture forward." },
+    ],
   },
   {
     slug: "life-with-cats",

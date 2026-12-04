@@ -1,0 +1,53 @@
+name: Sync development with main
+
+# After anything lands on main (a merged pull request, or a change made
+# straight on main), merge main into development so the two never drift apart.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # lets you run the sync by hand from the Actions tab
+
+permissions:
+  contents: write # push the merge to development
+  actions: write # start the development deploy afterwards
+
+concurrency:
+  group: sync-development
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: development
+          fetch-depth: 0
+
+      - name: Merge main into development
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "development already has everything on main."
+            exit 0
+          fi
+
+          before=$(git rev-parse HEAD)
+          if ! git merge --no-edit origin/main; then
+            echo "::error::main and development changed the same lines. Merge main into development by hand and fix the conflicts."
+            exit 1
+          fi
+          git push origin development
+
+          # Pushes made with this workflow's token don't start other workflows,
+          # so start the development deploy here, but only if the files changed
+          # (after a merged pull request development usually just catches up).
+          if git diff --quiet "$before" HEAD; then
+            echo "No file changes, so the development site is already up to date."
+          else
+            gh workflow run deploy.yml --ref development
+          fi

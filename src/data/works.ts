@@ -74,7 +74,7 @@ export const works: Work[] = [
     synopsis: "Chaozhou, the late 1990s. Teased for his ordinary pigeon by friends who race homing pigeons, schoolboy Wu Kai sees his chance to win their respect when the champion racer Chinese Pride flies into his world. But once he understands the spirit of a racing pigeon, he makes the painful choice to set it free. Moved by his kindness, its owner, old Uncle Jun, gives him one of Chinese Pride’s chicks, and Wu Kai learns that letting something go can be how you find home.",
     note: "Spoken in the Chaoshan dialect and released in cinemas across China on 22 August 2025 after an international festival run.",
     links: [
-      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=cEPXx5Mk-XQ" },
+      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=kcWMArtsX8I" },
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4a1eLD1fYdayogR5Xv65MR" },
     ],
     stills: [
@@ -84,7 +84,7 @@ export const works: Work[] = [
       { src: "images/our-home-still-4.jpg", alt: "Our Home still: two boys walking down a country road carrying a pigeon box" },
     ],
     ogImage: "https://static.wixstatic.com/media/da8026_3cee0df9df4846d0b83b91774503141f~mv2.jpg",
-    sameAs: ["https://www.youtube.com/watch?v=cEPXx5Mk-XQ", "https://weibo.com/tv/show/1034:5192249059770503"],
+    sameAs: ["https://www.youtube.com/watch?v=kcWMArtsX8I", "https://weibo.com/tv/show/1034:5192249059770503"],
     showLaurels: false,
   },
   {
@@ -102,11 +102,15 @@ export const works: Work[] = [
     synopsis: "China, 2016, just after the one-child policy ends. At her baby brother's first birthday party, eleven-year-old Mai finds out her parents never wanted a daughter, and starts turning into a feather duster.",
     highlight: "Played a dozen Oscar-qualifying festivals, aired on KCET/PBS and screened in the American Pavilion showcase at Cannes 2024.",
     links: [
-      { label: "Listen on Spotify", href: "https://open.spotify.com/track/1fHB0Mxx2WR747It7hcTNS" },
       { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=zKropuTobL0" },
-      { label: "Film website", href: "https://www.aroadsidebanquet.com/" },
+      { label: "Listen on Spotify", href: "https://open.spotify.com/track/1fHB0Mxx2WR747It7hcTNS" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_16da861bd7264e6186f5591c7a820a82~mv2.jpg", alt: "A Roadside Banquet still, music by Yusi Liu" },
+    stills: [
+      { src: "images/a-roadside-banquet-still-1.jpg", alt: "A Roadside Banquet still: children watch the family's roadside birthday banquet from across the road" },
+      { src: "images/a-roadside-banquet-still-2.jpg", alt: "A Roadside Banquet still: Mai stands by a feather duster at home while the adults eat" },
+      { src: "images/a-roadside-banquet-still-3.jpg", alt: "A Roadside Banquet behind the scenes: the cast and crew around the camera before a take" },
+      { src: "images/a-roadside-banquet-still-4.jpg", alt: "A Roadside Banquet still: the family gathers round the baby brother at his first-birthday table" },
+    ],
   },
   {
     slug: "paeonia",
@@ -201,7 +205,7 @@ export const works: Work[] = [
     synopsis: "A young Chinese woman recovers from a traumatic injury in a Moroccan hospital, where morphine opens onto a dream garden and a romance she isn't supposed to have.",
     highlight: "Hand-animated by a worldwide collective of more than 100 women animators.",
     links: [
-      { label: "About the film", href: "https://motionographer.com/news/100-women-animate-bold-short-flamingo-in-the-garden/" },
+      { label: "Watch the trailer", href: "https://vimeo.com/1057728659" },
     ],
   },
   {
@@ -232,7 +236,7 @@ export const works: Work[] = [
     kind: "documentary",
     format: "Documentary series",
     year: "2021",
-    details: "5 episodes · Netflix",
+    details: "5 episodes · Netflix · Bilibili",
     by: "Dir. Yi Chen",
     role: "Composer & Orchestrator",
     color: "#E8D4C6",
@@ -241,6 +245,12 @@ export const works: Work[] = [
     synopsis: "Five episodes on rice noodles: the humble bowl that feeds a country, and the cities, kitchens and homesick people behind it.",
     links: [
       { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },
+    ],
+    stills: [
+      { src: "images/my-wiggly-friend-still-1.jpg", alt: "My Wiggly Friend still: rows of small bowls of rice-noodle toppings seen from above" },
+      { src: "images/my-wiggly-friend-still-2.jpg", alt: "My Wiggly Friend still: fresh rice noodles hung out to dry on poles in the hills" },
+      { src: "images/my-wiggly-friend-still-3.jpg", alt: "My Wiggly Friend still: a blue-and-white bowl of rice noodles on an old stone bridge at dusk" },
+      { src: "images/my-wiggly-friend-still-4.jpg", alt: "My Wiggly Friend still: cinnamon bark, bay leaves and spices toasting for the broth" },
     ],
   },
   {

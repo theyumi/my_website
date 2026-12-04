@@ -128,6 +128,10 @@ export const works: Work[] = [
       { src: "images/a-roadside-banquet-still-3.jpg", alt: "A Roadside Banquet behind the scenes: the cast and crew around the camera before a take" },
       { src: "images/a-roadside-banquet-still-4.jpg", alt: "A Roadside Banquet still: the family gathers round the baby brother at his first-birthday table" },
     ],
+    tracks: [
+      { title: "Feathered Girl", src: "audio/a-roadside-banquet-feathered-girl.m4a", length: "0:54", about: "Tension seen through a child’s eyes: the moment Mai discovers she is turning into a feather duster." },
+      { title: "Picking the Future", src: "audio/a-roadside-banquet-picking-the-future.m4a", length: "1:00", excerpt: "From 0:30", about: "The picture slows to slow motion as Mai makes peace and lets go, in a warm and hopeful atmosphere." },
+    ],
   },
   {
     slug: "paeonia",

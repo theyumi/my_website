@@ -193,7 +193,7 @@ export const works: Work[] = [
     kind: "documentary",
     format: "Short documentary",
     year: "2023",
-    details: "Conservation · WildAid",
+    details: "Environmental PSA · WildAid",
     by: "Dir. Hongzhao Liu",
     color: "#CDD5C6",
     poster: { src: "https://static.wixstatic.com/media/da8026_a0604117d8134bc78f9e22e6fd41114c~mv2.jpg", alt: "When Nets Become Hats poster, short documentary scored by composer Yusi Liu" },

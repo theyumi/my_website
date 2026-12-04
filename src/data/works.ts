@@ -205,7 +205,7 @@ export const works: Work[] = [
     synopsis: "A young Chinese woman recovers from a traumatic injury in a Moroccan hospital, where morphine opens onto a dream garden and a romance she isn't supposed to have.",
     highlight: "Hand-animated by a worldwide collective of more than 100 women animators.",
     links: [
-      { label: "About the film", href: "https://motionographer.com/news/100-women-animate-bold-short-flamingo-in-the-garden/" },
+      { label: "Watch the trailer", href: "https://vimeo.com/1057728659" },
     ],
   },
   {

@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Laurel from '../components/Laurel.astro';
+import Poster from '../components/Poster.astro';
+import { getWork, workUrl } from '../data/works';
+import { laurels, winsFor } from '../data/laurels';
+
+// Cards in the "Selected scores" rail, in order.
+const featured = [
+  'our-home',
+  'a-roadside-banquet',
+  'flamingo-in-the-garden',
+  'paeonia',
+  'under-the-thicket',
+  'life-with-cats',
+  'my-wiggly-friend',
+  'batsumaru',
+].map(getWork);
+const homeLaurels = laurels.filter((l) => l.home).sort((a, b) => a.home! - b.home!);
+const totalWins = laurels.filter((l) => l.status === 'Winner').length;
+// Caption under a card: the number of wins, or the work's details when it has none.
+const caption = (slug: string, details: string) => {
+  const wins = winsFor(slug);
+  return wins ? `❦ ${wins} award ${wins === 1 ? 'win' : 'wins'}` : details;
+};
+
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://yusiscoringstudio.com/#yusi",
+    "name": "Yusi Liu",
+    "alternateName": [
+      "刘昱思",
+      "Yusi (Yumi) Liu"
+    ],
+    "jobTitle": "Film, game and media composer",
+    "description": "Composer for film, animation, documentary and video games. Scores include Our Home (2025), A Roadside Banquet, Paeonia, Under the Thicket and the Netflix documentary series My Wiggly Friend.",
+    "url": "https://yusiscoringstudio.com/",
+    "alumniOf": {
+      "@type": "CollegeOrUniversity",
+      "name": "New York University"
+    },
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Seattle, Washington, USA"
+    },
+    "knowsAbout": [
+      "Film scoring",
+      "Video game music",
+      "Orchestration",
+      "Jazz arranging",
+      "Documentary music"
+    ],
+    "sameAs": [
+      "https://www.imdb.com/name/nm12667183/",
+      "https://www.instagram.com/yusi_composer/",
+      "https://www.linkedin.com/in/yusi-yumi-liu-960578b9/",
+      "https://www.youtube.com/@theyumi0305",
+      "https://soundcloud.com/theyumi",
+      "https://discord.com/users/708838947677274202",
+      "https://www.facebook.com/theyumi/"
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Yusi Liu, Composer",
+    "url": "https://yusiscoringstudio.com/",
+    "inLanguage": "en"
+  }
+];
+---
+<Layout
+  title="Yusi Liu | Film, Game & Media Composer (刘昱思)"
+  description="Yusi Liu is a film, game and media composer in Seattle. Scores for Our Home (2025), A Roadside Banquet, Paeonia, Under the Thicket, and series on Netflix and Bilibili."
+  ogImage="https://static.wixstatic.com/media/da8026_3cee0df9df4846d0b83b91774503141f~mv2.jpg"
+  jsonLd={jsonLd}
+>
+<section class="hero" style="padding:0"><video class="hero-bg" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="https://static.wixstatic.com/media/da8026_3b261f92e6f34f9dbec42a2037d84d6df000.jpg"><source src="https://video.wixstatic.com/video/da8026_3b261f92e6f34f9dbec42a2037d84d6d/720p/mp4/file.mp4" type="video/mp4"></video><div class="hero-scrim" aria-hidden="true"></div><div class="wrap">
+<h1>Yusi <i>Liu</i></h1>
+<div class="mono hero-kicker">Film · Game · Media composer — Seattle</div>
+<div class="btns hero-btns"><a class="btn solid" href="works.html">Hear the work</a><a class="btn" href="contact.html">Start a project</a></div>
+<div class="heard mono"><span>Scores heard on</span><span>Netflix</span><span>Bilibili</span><span>Steam</span><span>KCET / PBS</span><span>AFI FEST</span><span>HollyShorts</span><span>Cinemas across China</span></div>
+</div></section>
+
+<section><div class="wrap"><div class="kicker mono">Selected scores</div>
+<div class="headrow"><a class="btn" href="works.html">All works</a></div></div>
+<div class="rail" tabindex="0" aria-label="Featured projects">{featured.map((work) => <a class="card" href={workUrl(work)}><div class="mat" style={`--c:${work.color}`}><Poster work={work} /><div class="cap"><strong>{work.title}</strong><span class="mono">{work.format} · {work.year}</span><span class="laurelcount">{caption(work.slug, work.details)}</span></div></div></a>)}</div></section>
+
+<section style="background:var(--lilac);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)"><div class="wrap"><div class="kicker mono">Awards &amp; festivals</div>
+<div class="headrow"><h2>{totalWins} wins for films <i>she scored.</i></h2><a class="btn" href="awards.html">The full laurel wall</a></div>
+<p class="lede">From Best Sci-Fi at HollyShorts to Best New Director in Palermo, the films, series and games Yusi has scored keep getting noticed.</p>
+<div class="laurels">{homeLaurels.map((laurel) => <Laurel laurel={laurel} />)}</div></div></section>
+
+<section><div class="wrap"><div class="kicker mono">26 credits since 2019</div><h2>One composer, <i>four</i> worlds.</h2>
+<div class="disc"><a href="works.html#film" style="--c:#CDD5C6"><span class="n">14</span><span class="l">Film scores</span><span>Features, narrative shorts and VR, from Chaozhou pigeon lofts to desert planets.</span></a><a href="works.html#animation" style="--c:#EDE9BD"><span class="n">4</span><span class="l">Animation</span><span>Hand-drawn and 3D shorts where the music carries the story without a word.</span></a><a href="works.html#documentary" style="--c:#E8D4C6"><span class="n">5</span><span class="l">Documentary</span><span>Series for Netflix and Bilibili, and conservation films for WildAid.</span></a><a href="works.html#games" style="--c:#E7EAF4"><span class="n">3</span><span class="l">Game music</span><span>Looping, adaptive scores for indie games released on Steam.</span></a></div></div></section>
+
+<section style="background:var(--sage);border-top:1.5px solid var(--ink)"><div class="wrap two">
+<p class="quote">Music that starts with wind, deep water and the animals of the earth.</p>
+<div class="prose"><p>Yusi Liu is a composer for film, games and media, trained in film scoring at New York University and based in Seattle. Her writing moves between chamber music, full orchestra, jazz ensemble and pop production, and her scores have been recorded with orchestras in Prague.</p>
+<div class="btns"><a class="btn solid" href="about.html">About Yusi</a><a class="btn" href="credits.html">Full credits</a></div></div>
+</div></section>
+</Layout>

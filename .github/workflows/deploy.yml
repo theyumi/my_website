@@ -24,14 +24,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Wrangler needs Node 22.12 or newer.
+      # Astro and Wrangler need Node 22.
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+          cache: npm
 
-      # Uploads the site as set up in wrangler.jsonc, leaving out the files
-      # listed in .assetsignore. The two secrets are set by the repo owner in
-      # Settings > Secrets and variables > Actions.
+      # Builds the Astro site into dist/.
+      - run: npm ci
+      - run: npm run build
+
+      # Uploads dist/ as set up in wrangler.jsonc. The two secrets are set by
+      # the repo owner in Settings > Secrets and variables > Actions.
       # --env="" means the top-level (live) config; Wrangler warns without it.
       - name: Deploy with Wrangler
         run: npx --yes wrangler@4.165.0 deploy --env="${{ github.ref_name == 'development' && 'development' || '' }}"

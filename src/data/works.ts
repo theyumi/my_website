@@ -1,0 +1,299 @@
+// Every work that has its own page (work-<slug>.html). The works list, the
+// front-page cards and the work pages are all built from this list. Its order
+// is the order on the works page and of the "Next score" links.
+
+export type Kind = 'film' | 'animation' | 'documentary' | 'games';
+
+export interface Image {
+  src: string;
+  alt: string;
+  width?: number;
+  height?: number;
+}
+
+export interface Work {
+  slug: string; // page address: work-<slug>.html
+  title: string;
+  zh?: string; // Chinese title, shown small after the title
+  kind: Kind; // works-page filter and breadcrumb
+  format: string; // e.g. "Short film"
+  year: string;
+  details: string; // "Details" fact; also the front-page caption when there are no wins
+  by: string; // "Made by" fact, e.g. "Dir. Peiqi Peng"
+  role?: string; // "Yusi's role" fact; "Composer" when left out
+  color: string; // background of the poster card
+  poster?: Image; // without one, the typeset title card shows
+  fit?: boolean; // stretch the text column to the poster's height
+  description: string; // search and social-preview description of the work page
+  synopsis: string;
+  highlight?: string; // larger line under the synopsis
+  note?: string; // small print under the synopsis
+  links: { label: string; href: string }[]; // buttons; the first one is filled
+  still?: Image; // wide image under the intro
+  stills?: Image[]; // gallery of stills
+  ogImage?: string; // social-preview image; defaults to the still, then the poster
+  sameAs?: string[]; // structured-data links; defaults to the button links
+  showLaurels?: boolean; // false hides the laurels section on the work page
+}
+
+export const kindLabels: Record<Kind, string> = {
+  film: 'Film',
+  animation: 'Animation',
+  documentary: 'Documentary',
+  games: 'Games',
+};
+
+export const workUrl = (work: Work) => `work-${work.slug}.html`;
+
+export function getWork(slug: string): Work {
+  const work = works.find((w) => w.slug === slug);
+  if (!work) throw new Error(`No work with slug "${slug}" in works.ts`);
+  return work;
+}
+
+// schema.org type for structured data.
+export function schemaType(work: Work) {
+  if (work.kind === 'games') return 'VideoGame';
+  return work.format.includes('series') ? 'TVSeries' : 'Movie';
+}
+
+export const works: Work[] = [
+  {
+    slug: "our-home",
+    title: "Our Home",
+    zh: "小鸽子的家",
+    kind: "film",
+    format: "Feature film",
+    year: "2025",
+    details: "Drama · 95 min",
+    by: "Dir. Wu Jia (吴佳)",
+    color: "#CDD5C6",
+    poster: { src: "images/our-home-poster.jpg", width: 1280, height: 1920, alt: "Our Home (小鸽子的家) poster with festival laurels, feature film directed by Wujia and scored by composer Yusi Liu" },
+    fit: true,
+    description: "Our Home (2025), feature film, Dir. Wu Jia (吴佳). Original music by composer Yusi Liu. Winner: Best New Director, Palermo Independent International Film Festival, Italy.",
+    synopsis: "Chaozhou, the late 1990s. Teased for his ordinary pigeon by friends who race homing pigeons, schoolboy Wu Kai sees his chance to win their respect when the champion racer Chinese Pride flies into his world. But once he understands the spirit of a racing pigeon, he makes the painful choice to set it free. Moved by his kindness, its owner, old Uncle Jun, gives him one of Chinese Pride’s chicks, and Wu Kai learns that letting something go can be how you find home.",
+    note: "Spoken in the Chaoshan dialect and released in cinemas across China on 22 August 2025 after an international festival run.",
+    links: [
+      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=cEPXx5Mk-XQ" },
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/4a1eLD1fYdayogR5Xv65MR" },
+    ],
+    stills: [
+      { src: "images/our-home-still-1.jpg", alt: "Our Home still: Wu Kai’s family eating dinner together at home" },
+      { src: "images/our-home-still-2.jpg", alt: "Our Home still: two boys sitting on a doorstep, one holding a pigeon" },
+      { src: "images/our-home-still-3.jpg", alt: "Our Home still: two boys painting at a low wooden table outside their home" },
+      { src: "images/our-home-still-4.jpg", alt: "Our Home still: two boys walking down a country road carrying a pigeon box" },
+    ],
+    ogImage: "https://static.wixstatic.com/media/da8026_3cee0df9df4846d0b83b91774503141f~mv2.jpg",
+    sameAs: ["https://www.youtube.com/watch?v=cEPXx5Mk-XQ", "https://weibo.com/tv/show/1034:5192249059770503"],
+    showLaurels: false,
+  },
+  {
+    slug: "a-roadside-banquet",
+    title: "A Roadside Banquet",
+    zh: "鸡毛掸子",
+    kind: "film",
+    format: "Short film",
+    year: "2022",
+    details: "Fantasy drama · AFI",
+    by: "Dir. Peiqi Peng",
+    color: "#E8D4C6",
+    poster: { src: "https://static.wixstatic.com/media/da8026_727e4dd5ee8e4e32aec3bb5e37c607ed~mv2.jpg", alt: "A Roadside Banquet poster, short film scored by composer Yusi Liu" },
+    description: "A Roadside Banquet (2022), short film, Dir. Peiqi Peng. Original music by composer Yusi Liu. Winner: Best Student Film, Durban International Film Festival 2023.",
+    synopsis: "China, 2016, just after the one-child policy ends. At her baby brother's first birthday party, eleven-year-old Mai finds out her parents never wanted a daughter, and starts turning into a feather duster.",
+    highlight: "Played a dozen Oscar-qualifying festivals, aired on KCET/PBS and screened in the American Pavilion showcase at Cannes 2024.",
+    links: [
+      { label: "Listen on Spotify", href: "https://open.spotify.com/track/1fHB0Mxx2WR747It7hcTNS" },
+      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=zKropuTobL0" },
+      { label: "Film website", href: "https://www.aroadsidebanquet.com/" },
+    ],
+    still: { src: "https://static.wixstatic.com/media/da8026_16da861bd7264e6186f5591c7a820a82~mv2.jpg", alt: "A Roadside Banquet still, music by Yusi Liu" },
+  },
+  {
+    slug: "paeonia",
+    title: "Paeonia",
+    zh: "芍药",
+    kind: "film",
+    format: "Short film",
+    year: "2023",
+    details: "Sci-fi drama · AFI",
+    by: "Dir. Pedro Buson",
+    color: "#E7EAF4",
+    poster: { src: "https://static.wixstatic.com/media/da8026_4a89aa7cc91349bfbafae2486aaa5823~mv2.jpg", alt: "Paeonia poster, short film scored by composer Yusi Liu" },
+    description: "Paeonia (2023), short film, Dir. Pedro Buson. Original music by composer Yusi Liu. Winner: Best Sci-Fi, HollyShorts Film Festival 2024.",
+    synopsis: "Alone on a desert planet, a scientist weighed down by guilt tries to engineer a peony that can live there. Then a stranger arrives, says he is the scientist's brother, and insists they never left Earth.",
+    links: [
+      { label: "Listen on Spotify", href: "https://open.spotify.com/track/7Fdm8rviuOuQXQCCCUBpBx" },
+      { label: "Watch on AFI", href: "https://watch.afi.com/movie/paeonia" },
+    ],
+    still: { src: "https://static.wixstatic.com/media/da8026_26a20c30dd0b4b0889fa7d62b9615c9b~mv2.png", alt: "Paeonia still, music by Yusi Liu" },
+  },
+  {
+    slug: "under-the-thicket",
+    title: "Under the Thicket",
+    kind: "animation",
+    format: "Animated short",
+    year: "2024",
+    details: "Fantasy · 5 min",
+    by: "Dir. Caleb Worcester",
+    color: "#EDE9BD",
+    poster: { src: "https://static.wixstatic.com/media/da8026_f96dc51ce574412d8228be90490120c7~mv2.png", alt: "Under the Thicket poster, animated short scored by composer Yusi Liu" },
+    description: "Under the Thicket (2024), animated short, Dir. Caleb Worcester. Original music by composer Yusi Liu. Winner: Best Animated Short, Las Cruces International Film Festival.",
+    synopsis: "A ghost walks through an autumn forest with a mysterious cat for a guide, looking for the truth about who he used to be.",
+    highlight: "The closing theme was recorded by the Czech National Symphony Orchestra. Collider named the film among the best animated shorts of the last five years.",
+    links: [
+      { label: "Watch the film", href: "https://www.youtube.com/watch?v=au30Dogtj-I" },
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/7D6zK4tEhLwQraLgCtLdx5" },
+      { label: "Director's page", href: "https://www.calebworcester.com/underthethicket" },
+    ],
+  },
+  {
+    slug: "dive-into-the-blue",
+    title: "Dive Into the Blue",
+    zh: "蓝",
+    kind: "film",
+    format: "Short film",
+    year: "2023",
+    details: "Drama · 19 min",
+    by: "Dir. Ge Gao",
+    color: "#E7EAF4",
+    poster: { src: "https://static.wixstatic.com/media/da8026_49bbcaf16a3c4c10969093ac4a62d429~mv2.jpg", alt: "Dive Into the Blue poster, short film scored by composer Yusi Liu" },
+    description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Film of the Month, Top Shorts, July 2023.",
+    synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
+    highlight: "IMDb lists 14 award wins for the film. It screened at the Boston Asian American Film Festival and the Beijing Queer Film Festival.",
+    links: [
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
+      { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
+    ],
+    still: { src: "https://static.wixstatic.com/media/da8026_1efb50d552bd4a89967ef3521dbc1af9~mv2.jpg", alt: "Dive Into the Blue still, music by Yusi Liu" },
+  },
+  {
+    slug: "tulpa",
+    title: "Tulpa",
+    kind: "film",
+    format: "Short film",
+    year: "2022",
+    details: "Drama · 16 min",
+    by: "Dir. Chun-Chieh Wang",
+    color: "#CDD5C6",
+    poster: { src: "https://static.wixstatic.com/media/da8026_fde9f118d2b340ea840ef81e22008b79~mv2.jpg", alt: "Tulpa poster, short film scored by composer Yusi Liu" },
+    description: "Tulpa (2022), short film, Dir. Chun-Chieh Wang. Original music by composer Yusi Liu. Winner: Best Short Film, Los Angeles Film Awards.",
+    synopsis: "Buckling under school and a home full of arguments, a withdrawn student imagines a friend into being. The friend comforts him, then starts taking over.",
+    highlight: "New York premiere at the Museum of the Moving Image's First Look festival, 2023.",
+    links: [
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/1f7wFG1RqmxusxfzKcM7jq" },
+      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=6_fmpfJgtsA" },
+      { label: "Film website", href: "https://www.chunchiehfilm.com/tulpa" },
+    ],
+    still: { src: "https://static.wixstatic.com/media/da8026_0aad34aaec834040bdff31e96ab79ab6~mv2.jpg", alt: "Tulpa still, music by Yusi Liu" },
+  },
+  {
+    slug: "flamingo-in-the-garden",
+    title: "Flamingo in the Garden",
+    zh: "花园里的火烈鸟",
+    kind: "animation",
+    format: "Animated short",
+    year: "2024",
+    details: "Hand-drawn · 13 min",
+    by: "Dir. Xinhui Ma",
+    color: "#E8D4C6",
+    poster: { src: "images/flamingo-in-the-garden-poster.jpg", width: 1294, height: 2000, alt: "Flamingo in the Garden poster with festival laurels, animated short directed by Xinhui Ma and scored by composer Yusi Liu" },
+    description: "Flamingo in the Garden (2024), animated short, Dir. Xinhui Ma. Original music by composer Yusi Liu. Winner: Best Animation, Toronto Women Film Festival.",
+    synopsis: "A young Chinese woman recovers from a traumatic injury in a Moroccan hospital, where morphine opens onto a dream garden and a romance she isn't supposed to have.",
+    highlight: "Hand-animated by a worldwide collective of more than 100 women animators.",
+    links: [
+      { label: "About the film", href: "https://motionographer.com/news/100-women-animate-bold-short-flamingo-in-the-garden/" },
+    ],
+  },
+  {
+    slug: "life-with-cats",
+    title: "Life with Cats",
+    zh: "养猫的人",
+    kind: "documentary",
+    format: "Documentary series",
+    year: "2024",
+    details: "6 episodes · Bilibili Original",
+    by: "Chief dir. Lu Qingyi (陆庆屹)",
+    role: "Composer & Orchestration",
+    color: "#EDE9BD",
+    poster: { src: "https://static.wixstatic.com/media/da8026_e4734a34bb5543ad9f7c9eae59569254~mv2.jpg", alt: "Life with Cats poster, documentary series scored by composer Yusi Liu" },
+    description: "Life with Cats (2024), documentary series, Chief dir. Lu Qingyi (陆庆屹). Original music by composer Yusi Liu.",
+    synopsis: "Six true stories of people and the cats who keep them company, filmed across six provinces: a portrait of loneliness and attachment in a digital age.",
+    highlight: "China's first documentary series about people and their cats. More than 110 million plays on Bilibili, where viewers rate it 9.8.",
+    links: [
+      { label: "Watch on Bilibili", href: "https://www.bilibili.com/bangumi/play/ss72882" },
+      { label: "Watch on YouTube", href: "https://www.youtube.com/playlist?list=PLMHobDMOyDN1LTGpCuGLkjiroyYo-AvpT" },
+      { label: "Douban", href: "https://movie.douban.com/subject/37147456/" },
+    ],
+  },
+  {
+    slug: "my-wiggly-friend",
+    title: "My Wiggly Friend",
+    zh: "我粉你",
+    kind: "documentary",
+    format: "Documentary series",
+    year: "2021",
+    details: "5 episodes · Netflix",
+    by: "Dir. Yi Chen",
+    role: "Composer & Orchestrator",
+    color: "#E8D4C6",
+    poster: { src: "https://static.wixstatic.com/media/da8026_972daf94e41b48febe73316102f064d5~mv2.webp", alt: "My Wiggly Friend poster, documentary series scored by composer Yusi Liu" },
+    description: "My Wiggly Friend (2021), documentary series, Dir. Yi Chen. Original music by composer Yusi Liu.",
+    synopsis: "Five episodes on rice noodles: the humble bowl that feeds a country, and the cities, kitchens and homesick people behind it.",
+    links: [
+      { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },
+    ],
+  },
+  {
+    slug: "when-nets-become-hats",
+    title: "When Nets Become Hats",
+    zh: "废弃渔网大“帽”险",
+    kind: "documentary",
+    format: "Short documentary",
+    year: "2023",
+    details: "Conservation · WildAid",
+    by: "Dir. Hongzhao Liu",
+    color: "#CDD5C6",
+    poster: { src: "https://static.wixstatic.com/media/da8026_a0604117d8134bc78f9e22e6fd41114c~mv2.jpg", alt: "When Nets Become Hats poster, short documentary scored by composer Yusi Liu" },
+    description: "When Nets Become Hats (2023), short documentary, Dir. Hongzhao Liu. Original music by composer Yusi Liu.",
+    synopsis: "Roughly 640,000 tons of fishing gear are abandoned in the ocean each year. This film follows a Chinese initiative that hauls ghost nets out and turns them into hats.",
+    links: [
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/0ON7lm3svJdUhRsfxQtSwc" },
+      { label: "WildAid: No Net Left Behind", href: "https://wildaid.org/wildaids-no-net-left-behind-a-docuseries-unveiling-the-fight-against-ghost-nets-in-our-oceans/" },
+    ],
+    still: { src: "https://static.wixstatic.com/media/da8026_2e4ae1cf402c4f6f905eb6c335d542c0~mv2.jpg", alt: "When Nets Become Hats still, music by Yusi Liu" },
+  },
+  {
+    slug: "batsumaru",
+    title: "Batsumaru",
+    kind: "games",
+    format: "Puzzle game",
+    year: "2021",
+    details: "Steam · PC",
+    by: "Dev. Tyler Rae, Team Clover",
+    color: "#E7EAF4",
+    poster: { src: "https://static.wixstatic.com/media/da8026_fc3361fba13442ce84e7e9f226e56652~mv2.png", alt: "Batsumaru poster, puzzle game scored by composer Yusi Liu" },
+    description: "Batsumaru (2021), puzzle game, Dev. Tyler Rae, Team Clover. Original music by composer Yusi Liu.",
+    synopsis: "A calm, minimalist puzzler: flip every X to an O by setting off chain reactions across about 70 hand-made boards.",
+    links: [
+      { label: "Get it on Steam", href: "https://store.steampowered.com/app/1786780/Batsumaru/" },
+      { label: "Listen on Spotify", href: "https://open.spotify.com/album/38UazjfUbPbLicdlgHo6Sc" },
+      { label: "Watch the trailer", href: "https://youtu.be/DvmEz1wI5ek" },
+    ],
+  },
+  {
+    slug: "foodie-adventure",
+    title: "Foodie Adventure",
+    kind: "games",
+    format: "Game",
+    year: "2023",
+    details: "Supernova Games",
+    by: "Prod. Supernova Games",
+    color: "#EDE9BD",
+    poster: { src: "https://static.wixstatic.com/media/da8026_a25401808d4b4c67b543fe0efbf4f3b8~mv2.png", alt: "Foodie Adventure poster, game scored by composer Yusi Liu" },
+    description: "Foodie Adventure (2023), game, Prod. Supernova Games. Original music by composer Yusi Liu.",
+    synopsis: "[ONE LINE ABOUT THE GAME AND THE MUSIC YOU WROTE FOR IT]",
+    links: [
+      { label: "Supernova Games", href: "https://www.gamesupernova.com/" },
+    ],
+  },
+];

@@ -1,12 +1,12 @@
-// Cloudflare Worker that serves this folder as a static website.
+// Cloudflare Worker that serves the built site (npm run build) as a static website.
 // Deployed by .github/workflows/deploy.yml: pushes to main go to the live
 // site, pushes to the development branch go to the "development" env below.
 {
   "name": "yusi-scoring-studio",
   "compatibility_date": "2026-11-01",
   "assets": {
-    // Serve the repo root; files listed in .assetsignore are not uploaded.
-    "directory": ".",
+    // Astro's build output.
+    "directory": "./dist",
     // /about and /about.html both serve about.html
     "html_handling": "auto-trailing-slash"
   },

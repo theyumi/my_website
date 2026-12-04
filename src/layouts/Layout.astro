@@ -1,0 +1,52 @@
+---
+// Shared shell for every page: <head> tags, header, footer, and the client
+// router that swaps pages in place instead of reloading them.
+import { ClientRouter } from 'astro:transitions';
+import Header, { type Section } from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/styles.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string; // social-preview image, as a full URL
+  jsonLd?: object[]; // structured data for search engines
+  current?: Section; // highlighted in the menu
+}
+
+const { title, description, ogImage, jsonLd = [], current } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yusi Liu, Composer">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+{ogImage && <meta property="og:image" content={ogImage}>}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Italiana&family=Allura&display=swap">
+{jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data)} />)}
+<ClientRouter />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<Header current={current} />
+<main id="main">
+<slot />
+</main>
+<Footer />
+<script>
+  import '../scripts/site.js';
+</script>
+</body>
+</html>

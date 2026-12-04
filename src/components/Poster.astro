@@ -1,0 +1,14 @@
+---
+// Coloured poster card. The typeset title sits underneath the image, so it
+// shows when there is no image or the image fails to load (see site.js).
+import type { Image, Work } from '../data/works';
+
+interface Props {
+  work: Work;
+  image?: Image; // defaults to the work's poster
+  wide?: boolean;
+}
+
+const { work, image = work.poster, wide = false } = Astro.props;
+---
+<div class:list={['poster', { wide }]} style={`--c:${work.color}`}><span class="m">{work.format} · {work.year}</span><span class="t">{work.title}</span>{image && <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async">}</div>

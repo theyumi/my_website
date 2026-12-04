@@ -1,7 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { schemaType, workUrl, works } from '../data/works';
+import { schemaType, workUrl, works as allWorks } from '../data/works';
 import { winsFor } from '../data/laurels';
+
+// Newest first; projects from the same year keep their order from works.ts.
+const works = [...allWorks].sort((a, b) => Number(b.year) - Number(a.year));
 
 const site = Astro.site!;
 const jsonLd = [

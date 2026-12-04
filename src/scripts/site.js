@@ -78,6 +78,40 @@ function scoreLightbox(){
   });
 }
 
+// Concert piece pages: score pages sit in a sideways strip; swipe, scroll or
+// use the arrow buttons to move one page at a time. The counter follows along.
+function scoreSwipe(){
+  document.querySelectorAll('[data-swipe]').forEach(function(s){
+    var t = s.querySelector('.swipe-track'), slides = t.children,
+        count = s.querySelector('.sw-count'), prev = s.querySelector('.sw-prev'), next = s.querySelector('.sw-next');
+    function current(){
+      if (t.scrollLeft >= t.scrollWidth - t.clientWidth - 2) return slides.length - 1;
+      var best = 0;
+      for (var i = 0; i < slides.length; i++){
+        if (Math.abs(slides[i].offsetLeft - t.scrollLeft) < Math.abs(slides[best].offsetLeft - t.scrollLeft)) best = i;
+      }
+      return best;
+    }
+    function update(){
+      var i = current();
+      count.textContent = (i + 1) + ' / ' + slides.length;
+      prev.disabled = i === 0; next.disabled = i === slides.length - 1;
+    }
+    function go(n){
+      var i = Math.max(0, Math.min(slides.length - 1, current() + n));
+      t.scrollTo({ left: slides[i].offsetLeft, behavior: 'smooth' });
+    }
+    var queued = false;
+    t.addEventListener('scroll', function(){
+      if (queued) return; queued = true;
+      requestAnimationFrame(function(){ queued = false; update(); });
+    });
+    prev.addEventListener('click', function(){ go(-1); });
+    next.addEventListener('click', function(){ go(1); });
+    update();
+  });
+}
+
 // Links to a section on another page (works.html#more-credits, work-*.html#stills)
 // open at the top of the page; scroll to the section once the page is in.
 function jumpToHash(){
@@ -90,5 +124,6 @@ document.addEventListener('astro:page-load', function(){
   filterChips();
   posterPeek();
   scoreLightbox();
+  scoreSwipe();
   jumpToHash();
 });

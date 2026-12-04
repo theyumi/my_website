@@ -33,9 +33,19 @@ export interface Work {
   still?: Image; // wide image under the intro
   stills?: Image[]; // gallery of stills
   stillsRatio?: string; // shape of the stills tiles, e.g. "2.21" for widescreen; 16/9 when left out
+  tracks?: Track[]; // cues that play on the page, under "Listen"
   ogImage?: string; // social-preview image; defaults to the still, then the poster
   sameAs?: string[]; // structured-data links; defaults to the button links
   showLaurels?: boolean; // false hides the laurels section on the work page
+}
+
+// A cue from the score, played on the work page. Files go in public/audio/.
+export interface Track {
+  title: string;
+  src: string; // e.g. audio/our-home-1v1.m4a
+  length: string; // e.g. "1:00", shown before the file loads
+  about: string; // a line about the cue
+  excerpt?: string; // which part of the cue this is, e.g. "0:33–1:30"
 }
 
 export const kindLabels: Record<Kind, string> = {
@@ -84,6 +94,11 @@ export const works: Work[] = [
       { src: "images/our-home-still-2.jpg", alt: "Our Home still: two boys sitting on a doorstep, one holding a pigeon" },
       { src: "images/our-home-still-3.jpg", alt: "Our Home still: two boys painting at a low wooden table outside their home" },
       { src: "images/our-home-still-4.jpg", alt: "Our Home still: two boys walking down a country road carrying a pigeon box" },
+    ],
+    tracks: [
+      { title: "1v1", src: "audio/our-home-1v1.m4a", length: "1:00", excerpt: "First minute", about: "Drums and excitement: the moment the kids square up to fight." },
+      { title: "Conversation on the Boat", src: "audio/our-home-conversation-on-the-boat.m4a", length: "1:05", about: "A poetic scene on the water, carried by emotional strings." },
+      { title: "Training Pigeons", src: "audio/our-home-training-pigeons.m4a", length: "0:57", excerpt: "0:33–1:30", about: "Full orchestra, playful and joyful, with all the wonder of childhood." },
     ],
     ogImage: "https://static.wixstatic.com/media/da8026_3cee0df9df4846d0b83b91774503141f~mv2.jpg",
     sameAs: ["https://www.youtube.com/watch?v=kcWMArtsX8I", "https://weibo.com/tv/show/1034:5192249059770503"],

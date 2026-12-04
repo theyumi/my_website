@@ -111,6 +111,18 @@ a.row:hover{background:var(--c,var(--butter))}
 .listen iframe.spotify{height:152px;border-radius:12px}
 .listen audio{width:100%}
 .listen figcaption{margin-top:8px;color:var(--soft)}
+.tracks{display:grid;gap:14px;margin-top:18px;max-width:920px}
+.track{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);transition:background .2s}
+.track.on{background:var(--c,var(--butter))}
+.tp{flex:none;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;padding:0}
+.tp:hover{background:var(--soft)}.tp svg{width:24px;height:24px;fill:currentColor}
+.tp .i-pause,.track.playing .tp .i-play{display:none}.track.playing .tp .i-pause{display:block}
+.tt{flex:1;min-width:0}
+.tn{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.tn strong{font-size:22px;letter-spacing:-.02em}.tn .mono{font-size:12px;color:var(--soft)}
+.tt p{margin:6px 0 10px;font-size:17px;color:var(--soft)}
+.seek{width:100%;margin:0;accent-color:var(--ink);cursor:pointer}
+@media (max-width:560px){.track{gap:14px;padding:16px}.tp{width:48px;height:48px}.tn strong{font-size:19px}}
 .soon{font-family:var(--serif);font-style:italic;font-size:24px;margin:14px 0 0;color:var(--soft)}
 /* score pages on a piece page: one page at a time, swipe or arrows (site.js scoreSwipe); click opens #lightbox */
 .swipe{margin-top:22px}

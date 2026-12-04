@@ -14,7 +14,10 @@ interface Props {
   current?: Section; // highlighted in the menu
 }
 
-const { title, description, ogImage, jsonLd = [], current } = Astro.props;
+const { title, description, jsonLd = [], current } = Astro.props;
+// Pages without their own preview image (home, about, contact...) use Yusi's
+// portrait from the About page, cropped to the 1200x630 preview shape.
+const ogImage = Astro.props.ogImage ?? new URL('/images/yusi-liu-share.jpg', Astro.site).href;
 const url = new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).href;
 ---
 <!DOCTYPE html>
@@ -30,7 +33,7 @@ const url = new URL(Astro.url.pathname.replace(/index\.html$/, ''), Astro.site).
 <meta property="og:title" content={title}>
 <meta property="og:description" content={description}>
 <meta property="og:url" content={url}>
-{ogImage && <meta property="og:image" content={ogImage}>}
+<meta property="og:image" content={ogImage}>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

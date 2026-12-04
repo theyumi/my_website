@@ -1,11 +1,11 @@
 // Concert works: chamber, orchestral, jazz and percussion pieces. Each entry
-// gets a row on concert.html (with its first three score pages) and its own
+// gets a row on concert.html (with the page where its music starts) and its own
 // page at concert-<slug>.html (recordings and every score page we have).
 // When adding a piece, also add its page to public/sitemap.xml.
 //
 // Score images live in public/images/concert/: <slug>-sm-N.jpg (700px wide,
 // shown on the page), <slug>-p-N.jpg (1500px, opens when clicked) and
-// <slug>-share.jpg (page 1 on a 1200x630 card, the link preview).
+// <slug>-share.jpg (the musicStarts page on a 1200x630 card, the link preview).
 
 export interface ScorePage {
   src: string; // 700px-wide image shown on the page
@@ -34,7 +34,8 @@ export interface ConcertWork {
   premiere?: string; // performers, venue, date
   note?: string; // two or three sentences about the piece
   recordings?: Recording[];
-  scorePages: ScorePage[]; // the first pages of the score; the first three show on concert.html
+  scorePages: ScorePage[]; // the first pages of the score, all shown on the piece page
+  musicStarts?: number; // page where the music starts (after any cover and notes pages): shown on concert.html and in link previews. Default 1.
   scorePdf?: string; // optional perusal score, e.g. scores/<slug>.pdf
   color: string; // tint for the piece's row and link preview
   links?: { label: string; href: string }[];
@@ -42,6 +43,7 @@ export interface ConcertWork {
 
 export const concertUrl = (work: ConcertWork) => `concert-${work.slug}.html`;
 export const shareImage = (work: ConcertWork) => `images/concert/${work.slug}-share.jpg`;
+export const firstMusicPage = (work: ConcertWork) => work.scorePages[(work.musicStarts ?? 1) - 1];
 
 // Score pages 1..count for a piece, rendered from its PDF (see the note above).
 const pages = (slug: string, title: string, count: number, landscape = false): ScorePage[] =>
@@ -61,6 +63,7 @@ export const concertWorks: ConcertWork[] = [
     instrumentation: "for string quartet",
     note: "A string quartet that leaves room for the players: over a pizzicato cello line in 9/8, the first violin improvises on the melody, or simply improvises.",
     scorePages: pages("echoes-of-improvisation", "Echoes of Improvisation", 5),
+    musicStarts: 3,
     color: "#E7EAF4",
   },
   {
@@ -96,6 +99,7 @@ export const concertWorks: ConcertWork[] = [
     instrumentation: "for three percussionists",
     note: "Interlocking rhythms for three players on claves, triangle, castanets, rice bowls, pots, almglocken, bongo, congas, wood blocks, agogo bells, brake drum and bass drum.",
     scorePages: pages("rhythm-study", "Rhythm Study", 4),
+    musicStarts: 3,
     color: "#EDE9BD",
   },
 ];

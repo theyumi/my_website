@@ -55,7 +55,7 @@ function scoreLightbox(){
     var a = group[i];
     d.classList.remove('zoom'); d.scrollTop = 0;
     img.src = a.href; img.alt = a.querySelector('img').alt;
-    cap.textContent = a.dataset.cap + ' · page ' + (i + 1) + ' of ' + group.length + ' · click the page to zoom';
+    cap.textContent = a.dataset.cap + (group.length > 1 ? ' · page ' + (i + 1) + ' of ' + group.length : '') + ' · click the page to zoom';
     prev.hidden = i === 0; next.hidden = i === group.length - 1;
   }
   function step(n){ if (group[i + n]) { i += n; show(); } }

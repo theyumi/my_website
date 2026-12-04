@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { concertByYear, concertUrl } from '../data/concert';
+import { concertByYear, concertUrl, firstMusicPage } from '../data/concert';
 
 const pieces = concertByYear();
 const site = Astro.site!;
@@ -28,11 +28,14 @@ const jsonLd = [
 <section><div class="wrap"><div class="kicker mono">Concert</div>
 <h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Concert works <i>for the hall.</i></h1>
 {pieces.length > 0
-  ? <p class="lede">The opening pages of each score are below; click a page to read it up close. Open a piece for its recording and more of the score.</p>
+  ? <p class="lede">The first page of music from each score is below; click it to read up close. Open a piece for its recording and more of the score.</p>
   : <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
-<div class="pieces">{pieces.map((piece) => <article class="piece" style={`--c:${piece.color}`}>
-<a class="piece-head" href={concertUrl(piece)}><span class="y mono">{piece.year}</span><h2>{piece.title}{piece.dedication && <small>{piece.dedication}</small>}</h2><span class="in">{piece.instrumentation}</span><span class="go mono">Listen &amp; full score →</span></a>
-<div class="score-row">{piece.scorePages.slice(0, 3).map((page) => <a href={page.full} data-lightbox={piece.slug} data-cap={piece.title}><img src={page.src} width={page.width} height={page.height} alt={page.alt} loading="lazy" decoding="async"></a>)}</div>
-</article>)}</div>
+<div class="pieces">{pieces.map((piece) => {
+  const page = firstMusicPage(piece);
+  return <article class:list={['piece', { wide: page.width > page.height }]} style={`--c:${piece.color}`}>
+<div class="piece-text"><span class="y mono">{piece.year}</span><h2><a href={concertUrl(piece)}>{piece.title}</a>{piece.dedication && <small>{piece.dedication}</small>}</h2><p class="in mono">{piece.instrumentation}</p>{piece.note && <p class="pn">{piece.note}</p>}<a class="go mono" href={concertUrl(piece)}>Listen &amp; full score →</a></div>
+<a class="piece-page" href={page.full} data-lightbox={piece.slug} data-cap={piece.title}><img src={page.src} width={page.width} height={page.height} alt={page.alt} loading="lazy" decoding="async"></a>
+</article>;
+})}</div>
 </div></section>
 </Layout>

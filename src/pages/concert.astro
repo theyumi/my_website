@@ -20,16 +20,19 @@ const jsonLd = [
 ];
 ---
 <Layout
-  title="Concert Works: Chamber, Orchestral & Jazz | Yusi Liu, Composer"
-  description="Concert music by composer Yusi Liu: chamber, orchestral and jazz works, with score excerpts and recordings."
+  title="Concert Works: Chamber, Orchestral & Percussion | Yusi Liu, Composer"
+  description="Concert music by composer Yusi Liu, with the opening pages of each score: string quartet, string orchestra, percussion trio and jazz trio."
   current="concert"
   jsonLd={jsonLd}
 >
 <section><div class="wrap"><div class="kicker mono">Concert</div>
 <h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Concert works <i>for the hall.</i></h1>
 {pieces.length > 0
-  ? <p class="lede">Music for the concert hall: chamber, orchestral and jazz writing. Each piece has its first score pages and a recording.</p>
+  ? <p class="lede">The opening pages of each score are below; click a page to read it up close. Open a piece for its recording and more of the score.</p>
   : <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
-{pieces.length > 0 && <div class="rows" style="margin-top:48px">{pieces.map((piece) => <a class="row" href={concertUrl(piece)} style={piece.color && `--c:${piece.color}`}><span class="y mono">{piece.year}</span><span class="ti">{piece.title}{piece.zh && <small lang="zh">{piece.zh}</small>}</span><span class="ty mono">{piece.duration}</span><span class="di">{piece.instrumentation}</span></a>)}</div>}
+<div class="pieces">{pieces.map((piece) => <article class="piece" style={`--c:${piece.color}`}>
+<a class="piece-head" href={concertUrl(piece)}><span class="y mono">{piece.year}</span><h2>{piece.title}{piece.dedication && <small>{piece.dedication}</small>}</h2><span class="in">{piece.instrumentation}</span><span class="go mono">Listen &amp; full score →</span></a>
+<div class="score-row">{piece.scorePages.slice(0, 3).map((page) => <a href={page.full} data-lightbox={piece.slug} data-cap={piece.title}><img src={page.src} width={page.width} height={page.height} alt={page.alt} loading="lazy" decoding="async"></a>)}</div>
+</article>)}</div>
 </div></section>
 </Layout>

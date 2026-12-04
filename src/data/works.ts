@@ -74,7 +74,7 @@ export const works: Work[] = [
     synopsis: "Chaozhou, the late 1990s. Teased for his ordinary pigeon by friends who race homing pigeons, schoolboy Wu Kai sees his chance to win their respect when the champion racer Chinese Pride flies into his world. But once he understands the spirit of a racing pigeon, he makes the painful choice to set it free. Moved by his kindness, its owner, old Uncle Jun, gives him one of Chinese Pride’s chicks, and Wu Kai learns that letting something go can be how you find home.",
     note: "Spoken in the Chaoshan dialect and released in cinemas across China on 22 August 2025 after an international festival run.",
     links: [
-      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=cEPXx5Mk-XQ" },
+      { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=kcWMArtsX8I" },
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4a1eLD1fYdayogR5Xv65MR" },
     ],
     stills: [
@@ -84,7 +84,7 @@ export const works: Work[] = [
       { src: "images/our-home-still-4.jpg", alt: "Our Home still: two boys walking down a country road carrying a pigeon box" },
     ],
     ogImage: "https://static.wixstatic.com/media/da8026_3cee0df9df4846d0b83b91774503141f~mv2.jpg",
-    sameAs: ["https://www.youtube.com/watch?v=cEPXx5Mk-XQ", "https://weibo.com/tv/show/1034:5192249059770503"],
+    sameAs: ["https://www.youtube.com/watch?v=kcWMArtsX8I", "https://weibo.com/tv/show/1034:5192249059770503"],
     showLaurels: false,
   },
   {

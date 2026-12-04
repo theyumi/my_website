@@ -140,7 +140,7 @@ export const works: Work[] = [
     details: "Fantasy · 5 min",
     by: "Dir. Caleb Worcester",
     color: "#EDE9BD",
-    poster: { src: "https://static.wixstatic.com/media/da8026_f96dc51ce574412d8228be90490120c7~mv2.png", alt: "Under the Thicket poster, animated short scored by composer Yusi Liu" },
+    poster: { src: "images/under-the-thicket-poster.jpg", width: 1280, height: 1600, alt: "Under the Thicket poster with festival laurels, including Best Animated Short at the Las Cruces International Film Festival, animated short scored by composer Yusi Liu" },
     description: "Under the Thicket (2024), animated short, Dir. Caleb Worcester. Original music by composer Yusi Liu. Winner: Best Animated Short, Las Cruces International Film Festival.",
     synopsis: "A ghost walks through an autumn forest with a mysterious cat for a guide, looking for the truth about who he used to be.",
     highlight: "The closing theme was recorded by the Czech National Symphony Orchestra. Collider named the film among the best animated shorts of the last five years.",

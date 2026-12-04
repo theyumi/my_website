@@ -88,6 +88,7 @@ export const concertWorks: ConcertWork[] = [
   {
     slug: "string-orchestra",
     title: "String Orchestra",
+    year: "2020",
     instrumentation: "for harp and string orchestra",
     note: "A piece in 12/8 for harp and strings: solo violin lines over flowing viola figures and pizzicato bass.",
     scorePages: pages("string-orchestra", "String Orchestra", 3),

@@ -197,7 +197,6 @@ td.t small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(
 .two>*{flex:1 1 340px;min-width:0}
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:0}
 .prose p{margin:0 0 18px;font-size:19px;max-width:620px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tags span{padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);font-size:15px;font-weight:600;background:var(--c,transparent)}
 .links{display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
 .links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-.03em}
 .links a:hover{background:var(--butter)}.links a span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;font-weight:400;text-transform:uppercase;color:var(--soft)}

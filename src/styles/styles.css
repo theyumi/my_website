@@ -98,6 +98,10 @@ a.row:hover{background:var(--c,var(--butter))}
 .row .ti small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.6em;letter-spacing:0;margin-left:12px;color:var(--soft)}
 .row .ty{flex:0 0 190px}.row .di{flex:0 1 240px;color:var(--soft)}
 .row .lw{flex:0 0 auto;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px}
+.row .ro{flex:0 0 auto;border:1.5px solid var(--ink);padding:4px 10px;border-radius:999px}
+.row.plain{padding:14px 8px}.row.plain .ti{font-size:clamp(20px,2.2vw,28px)}
+/* the filter chips hide rows with the hidden attribute; keep that over .row{display:flex} */
+[hidden]{display:none!important}
 #peek{position:fixed;z-index:30;width:210px;pointer-events:none;opacity:0;transform:rotate(-4deg) scale(.9);transition:opacity .2s,transform .25s;box-shadow:8px 8px 0 var(--ink)}
 #peek.on{opacity:1;transform:rotate(-4deg) scale(1)}
 

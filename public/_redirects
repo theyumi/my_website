@@ -1,0 +1,3 @@
+# The credits page was merged into the works page ("More credits").
+/credits.html /works.html 301
+/credits /works 301

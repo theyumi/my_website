@@ -1,5 +1,5 @@
 ---
-export type Section = 'works' | 'awards' | 'credits' | 'about' | 'contact';
+export type Section = 'works' | 'awards' | 'about' | 'contact';
 
 interface Props {
   current?: Section; // highlighted in the menu
@@ -9,7 +9,6 @@ const { current } = Astro.props;
 const links: { section: Section; label: string }[] = [
   { section: 'works', label: 'Works' },
   { section: 'awards', label: 'Awards' },
-  { section: 'credits', label: 'Credits' },
   { section: 'about', label: 'About' },
 ];
 const here = (section: Section) => (section === current ? 'page' : undefined);

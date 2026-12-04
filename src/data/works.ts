@@ -243,6 +243,12 @@ export const works: Work[] = [
       { label: "Watch on YouTube", href: "https://www.youtube.com/playlist?list=PLMHobDMOyDN1LTGpCuGLkjiroyYo-AvpT" },
       { label: "Douban", href: "https://movie.douban.com/subject/37147456/" },
     ],
+    stills: [
+      { src: "images/life-with-cats-still-1.jpg", alt: "Life with Cats still: a ginger cat on a wall watches a couple feed street cats in an old alley" },
+      { src: "images/life-with-cats-still-2.jpg", alt: "Life with Cats still: a white kitten sits in a shaft of sunlight between iron gates" },
+      { src: "images/life-with-cats-still-3.jpg", alt: "Life with Cats still: a tabby cat climbs down a tree trunk above a man in a blue shirt" },
+      { src: "images/life-with-cats-still-4.jpg", alt: "Life with Cats still: a ginger cat asleep among green plants and pink flowers" },
+    ],
   },
   {
     slug: "my-wiggly-friend",

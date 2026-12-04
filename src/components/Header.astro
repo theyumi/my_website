@@ -1,6 +1,4 @@
 ---
-import { concertWorks } from '../data/concert';
-
 export type Section = 'works' | 'concert' | 'awards' | 'about' | 'contact';
 
 interface Props {
@@ -10,9 +8,8 @@ interface Props {
 const { current } = Astro.props;
 const links: { section: Section; label: string }[] = [
   { section: 'works', label: 'Works' },
-  // Concert shows up once src/data/concert.ts has a piece in it.
-  ...(concertWorks.length > 0 ? [{ section: 'concert' as const, label: 'Concert' }] : []),
   { section: 'awards', label: 'Awards' },
+  { section: 'concert', label: 'Concert' },
   { section: 'about', label: 'About' },
 ];
 const here = (section: Section) => (section === current ? 'page' : undefined);

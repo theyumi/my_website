@@ -1,6 +1,5 @@
 // Concert works: chamber, orchestral, jazz and vocal pieces. Each entry gets
 // a page at concert-<slug>.html and a row on concert.html, newest first.
-// "Concert" appears in the menu once this list has at least one piece.
 // When adding a piece, also add its page to public/sitemap.xml.
 
 export interface ScorePage {

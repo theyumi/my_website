@@ -11,10 +11,9 @@ const featured = [
   'a-roadside-banquet',
   'my-wiggly-friend',
   'flamingo-in-the-garden',
-  'paeonia',
   'under-the-thicket',
   'life-with-cats',
-  'batsumaru',
+  'paeonia',
 ].map(getWork);
 const homeLaurels = laurels.filter((l) => l.home).sort((a, b) => a.home! - b.home!);
 const totalWins = laurels.filter((l) => l.status === 'Winner').length;

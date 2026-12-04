@@ -32,6 +32,7 @@ export interface Work {
   links: { label: string; href: string }[]; // buttons; the first one is filled
   still?: Image; // wide image under the intro
   stills?: Image[]; // gallery of stills
+  stillsRatio?: string; // shape of the stills tiles, e.g. "2.21" for widescreen; 16/9 when left out
   ogImage?: string; // social-preview image; defaults to the still, then the poster
   sameAs?: string[]; // structured-data links; defaults to the button links
   showLaurels?: boolean; // false hides the laurels section on the work page
@@ -214,6 +215,13 @@ export const works: Work[] = [
     links: [
       { label: "Watch the trailer", href: "https://vimeo.com/1057728659" },
     ],
+    stills: [
+      { src: "images/flamingo-in-the-garden-still-hospital.jpg", alt: "Flamingo in the Garden still: a nurse mops the steps of a pink Moroccan hospital" },
+      { src: "images/flamingo-in-the-garden-clip.jpg", video: "images/flamingo-in-the-garden-clip.mp4", alt: "Flamingo in the Garden clip: a palace garden, rolling green hills, then a hand slipping under blue water" },
+      { src: "images/flamingo-in-the-garden-still-glass.jpg", alt: "Flamingo in the Garden still: a doctor seen through a glass of water in the palace garden" },
+      { src: "images/flamingo-in-the-garden-still-doors.jpg", alt: "Flamingo in the Garden still: she runs through glowing doors decorated with flamingos" },
+    ],
+    stillsRatio: "2.21",
   },
   {
     slug: "life-with-cats",

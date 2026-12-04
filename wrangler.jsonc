@@ -1,5 +1,6 @@
 // Cloudflare Worker that serves this folder as a static website.
-// Deployed by .github/workflows/deploy.yml on every push to main.
+// Deployed by .github/workflows/deploy.yml: pushes to main go to the live
+// site, pushes to the development branch go to the "development" env below.
 {
   "name": "yusi-scoring-studio",
   "compatibility_date": "2026-11-01",
@@ -13,5 +14,15 @@
   "routes": [
     { "pattern": "yusiscoringstudio.com", "custom_domain": true },
     { "pattern": "www.yusiscoringstudio.com", "custom_domain": true }
-  ]
+  ],
+  "env": {
+    // Preview site, deployed with `wrangler deploy --env development` as a
+    // separate Worker named "yusi-scoring-studio-development". It must list
+    // its own routes, otherwise it would take over the live domains above.
+    "development": {
+      "routes": [
+        { "pattern": "development.yusiscoringstudio.com", "custom_domain": true }
+      ]
+    }
+  }
 }

@@ -34,9 +34,7 @@ export interface ConcertWork {
 
 export const concertUrl = (work: ConcertWork) => `concert-${work.slug}.html`;
 
-export const concertWorks: ConcertWork[] = [
-  { slug: "template-test", title: "Template Test", zh: "测试", year: "2024", instrumentation: "for string quartet", duration: "8 min", premiere: "Test premiere, Seattle, 2024", note: "Temporary example to check the page layout.", recordings: [{ kind: "youtube", src: "https://www.youtube.com/watch?v=kcWMArtsX8I", label: "YouTube player test" }, { kind: "spotify", src: "https://open.spotify.com/track/7Fdm8rviuOuQXQCCCUBpBx", label: "Spotify player test" }], scorePages: [{ src: "images/paeonia-still-2.jpg", alt: "test 1" }, { src: "images/life-with-cats-still-2.jpg", alt: "test 2" }, { src: "images/paeonia-still-4.jpg", alt: "test 3" }] },
-];
+export const concertWorks: ConcertWork[] = [];
 
 // Newest first; pieces from the same year keep their order above.
 export const concertByYear = () =>

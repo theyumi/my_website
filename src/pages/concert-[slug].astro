@@ -1,0 +1,84 @@
+---
+// One page per entry in src/data/concert.ts, at concert-<slug>.html.
+import Layout from '../layouts/Layout.astro';
+import { concertByYear, concertUrl, type ConcertWork, type Recording } from '../data/concert';
+
+export function getStaticPaths() {
+  const pieces = concertByYear();
+  return pieces.map((piece, i) => ({
+    params: { slug: piece.slug },
+    props: { piece, next: pieces.length > 1 ? pieces[(i + 1) % pieces.length] : undefined },
+  }));
+}
+
+interface Props {
+  piece: ConcertWork;
+  next?: ConcertWork;
+}
+
+const { piece, next } = Astro.props;
+const site = Astro.site!;
+const url = new URL(concertUrl(piece), site).href;
+const title = `${piece.title} (${piece.year}), ${piece.instrumentation} | Yusi Liu, Composer`;
+const description = `${piece.title} (${piece.year}), ${piece.instrumentation}, by composer Yusi Liu.${piece.note ? ` ${piece.note}` : ''}`;
+const ogImage = piece.scorePages?.[0] && new URL(piece.scorePages[0].src, site).href;
+
+// Turns a recording link into a player that plays on the page.
+function embed(rec: Recording): string | undefined {
+  if (rec.kind === 'youtube') {
+    const id = rec.src.match(/(?:v=|youtu\.be\/)([\w-]{11})/)?.[1];
+    return id && `https://www.youtube-nocookie.com/embed/${id}`;
+  }
+  if (rec.kind === 'soundcloud') {
+    return `https://w.soundcloud.com/player/?url=${encodeURIComponent(rec.src)}&color=%23111111&visual=false&show_comments=false`;
+  }
+  if (rec.kind === 'spotify') {
+    const id = rec.src.match(/track\/(\w+)/)?.[1];
+    return id && `https://open.spotify.com/embed/track/${id}`;
+  }
+}
+
+const facts = [
+  ['Instrumentation', piece.instrumentation],
+  ['Year', piece.year],
+  ['Duration', piece.duration],
+  ['Premiere', piece.premiere],
+].filter(([, value]) => value);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'MusicComposition',
+    name: piece.title,
+    alternateName: piece.zh,
+    url,
+    composer: { '@id': `${site.href}#yusi`, '@type': 'Person', name: 'Yusi Liu' },
+    dateCreated: piece.year,
+    description: piece.note,
+    musicArrangement: piece.instrumentation,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Concert', item: new URL('concert.html', site).href },
+      { '@type': 'ListItem', position: 2, name: piece.title, item: url },
+    ],
+  },
+];
+---
+<Layout title={title} description={description} ogImage={ogImage} jsonLd={jsonLd} current="concert">
+<article class="proj"><div class="wrap">
+<div class="crumb mono"><a href="concert.html">Concert</a> / {piece.title}</div>
+<h1>{piece.title}{piece.zh && <small lang="zh">{piece.zh}</small>}</h1>
+<div class="concert-top"><dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+{piece.note && <p class="syn">{piece.note}</p>}
+{(piece.links?.length || piece.scorePdf) && <div class="btns">{piece.scorePdf && <a class="btn solid" href={piece.scorePdf} target="_blank" rel="noopener">Perusal score (PDF)</a>}{piece.links?.map((link) => <a class="btn" href={link.href} rel="noopener">{link.label}</a>)}</div>}</div>
+</div>
+{piece.recordings && piece.recordings.length > 0 && <div class="wrap" id="listen" style="padding-top:72px"><div class="kicker mono">Listen</div><div class="listen">{piece.recordings.map((rec) => <figure>{rec.kind === 'file'
+  ? <audio controls preload="none" src={rec.src}></audio>
+  : <iframe class:list={[rec.kind]} src={embed(rec)} title={`${piece.title}${rec.label ? `, ${rec.label}` : ''}`} loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>}{rec.label && <figcaption class="mono">{rec.label}</figcaption>}</figure>)}</div></div>}
+{piece.scorePages && piece.scorePages.length > 0 && <div class="wrap" id="score" style="padding-top:72px;padding-bottom:80px"><div class="kicker mono">From the score</div><div class="score">{piece.scorePages.map((page) => <a href={page.src} target="_blank" rel="noopener"><img src={page.src} alt={page.alt} loading="lazy" decoding="async"></a>)}</div></div>}
+{next && <a class="next" href={concertUrl(next)}><div class="wrap"><span class="mono">Next piece →</span><strong>{next.title}</strong></div></a>}
+</article>
+</Layout>

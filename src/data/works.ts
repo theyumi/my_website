@@ -247,10 +247,10 @@ export const works: Work[] = [
       { label: "Watch on Netflix", href: "https://www.netflix.com/title/81648415" },
     ],
     stills: [
-      { src: "images/my-wiggly-friend-still-1.jpg", alt: "My Wiggly Friend still: a bowl of beef rice noodles on a table at the end of an old street" },
-      { src: "images/my-wiggly-friend-still-2.jpg", alt: "My Wiggly Friend still: six bowls of regional rice noodles on a wooden table" },
-      { src: "images/my-wiggly-friend-still-3.jpg", alt: "My Wiggly Friend still: men eating bowls of rice noodles on the pavement against a yellow wall" },
-      { src: "images/my-wiggly-friend-still-4.jpg", alt: "My Wiggly Friend still: a woman in glasses takes a mouthful of rice noodles" },
+      { src: "images/my-wiggly-friend-still-1.jpg", alt: "My Wiggly Friend still: rows of small bowls of rice-noodle toppings seen from above" },
+      { src: "images/my-wiggly-friend-still-2.jpg", alt: "My Wiggly Friend still: fresh rice noodles hung out to dry on poles in the hills" },
+      { src: "images/my-wiggly-friend-still-3.jpg", alt: "My Wiggly Friend still: a blue-and-white bowl of rice noodles on an old stone bridge at dusk" },
+      { src: "images/my-wiggly-friend-still-4.jpg", alt: "My Wiggly Friend still: cinnamon bark, bay leaves and spices toasting for the broth" },
     ],
   },
   {

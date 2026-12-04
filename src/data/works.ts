@@ -149,6 +149,12 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/7D6zK4tEhLwQraLgCtLdx5" },
       { label: "Director's page", href: "https://www.calebworcester.com/underthethicket" },
     ],
+    stills: [
+      { src: "images/under-the-thicket-still-1.jpg", alt: "Under the Thicket title card: a bird perched on a wooden sign in an autumn forest" },
+      { src: "images/under-the-thicket-still-2.jpg", alt: "Under the Thicket still: the ghost walks through a sunlit autumn thicket" },
+      { src: "images/under-the-thicket-still-3.jpg", alt: "Under the Thicket still: a pale moon rises over a misty hill and a lone tree" },
+      { src: "images/under-the-thicket-still-4.jpg", alt: "Under the Thicket still: a quiet forest pond framed by autumn leaves" },
+    ],
   },
   {
     slug: "dive-into-the-blue",

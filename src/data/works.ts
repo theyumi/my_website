@@ -278,7 +278,7 @@ export const works: Work[] = [
       { src: "images/my-wiggly-friend-still-4.jpg", alt: "My Wiggly Friend still: cinnamon bark, bay leaves and spices toasting for the broth" },
     ],
     tracks: [
-      { title: "My Wiggly Friend", src: "audio/my-wiggly-friend.mp3", length: "2:00", about: "Relaxed, cheerful jazz for the simple joy of sitting down to a good bowl of noodles." },
+      { title: "My Wiggly Friend", src: "audio/my-wiggly-friend.mp3", length: "1:59", about: "Relaxed, cheerful jazz for the simple joy of sitting down to a good bowl of noodles." },
     ],
   },
   {

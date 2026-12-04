@@ -113,12 +113,19 @@ a.row:hover{background:var(--c,var(--butter))}
 .listen audio{width:100%}
 .listen figcaption{margin-top:8px;color:var(--soft)}
 .soon{font-family:var(--serif);font-style:italic;font-size:24px;margin:14px 0 0;color:var(--soft)}
-/* score pages: shown at their own shape; click opens #lightbox (site.js) */
-.score-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px;align-items:start}
-.score-row a{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
-.score-row a:hover{transform:translateY(-3px);box-shadow:6px 6px 0 var(--c,var(--butter))}
-.score-row img{width:100%;height:auto;display:block}
-@media (max-width:760px){.score-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.score-row a{scroll-snap-align:start}}
+/* score pages on a piece page: one page at a time, swipe or arrows (site.js scoreSwipe); click opens #lightbox */
+.swipe{margin-top:22px}
+.swipe-track{position:relative;display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 12px;outline:none}
+.swipe-track::-webkit-scrollbar{display:none}
+.swipe .slide{flex:0 0 min(560px,84%);scroll-snap-align:start;display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in}
+.swipe .slide.wide{flex-basis:min(860px,92%)}
+.swipe .slide img{width:100%;height:auto;display:block}
+.swipe-nav{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
+.swipe-nav button{width:46px;height:46px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);font-size:20px;cursor:pointer}
+.swipe-nav button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.swipe-nav button:disabled{opacity:.3;cursor:default}
+.sw-count{min-width:52px;text-align:center}
+.sw-hint{color:var(--soft);margin-left:8px}
 /* concert list */
 .pieces{margin-top:56px}
 .piece{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:36px 64px;align-items:start;border-top:1.5px solid var(--ink);padding:40px 0 72px}

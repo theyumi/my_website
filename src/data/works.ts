@@ -131,7 +131,13 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/track/7Fdm8rviuOuQXQCCCUBpBx" },
       { label: "Watch on AFI", href: "https://watch.afi.com/movie/paeonia" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_26a20c30dd0b4b0889fa7d62b9615c9b~mv2.png", alt: "Paeonia still, music by Yusi Liu" },
+    stills: [
+      { src: "images/paeonia-still-1.jpg", alt: "Paeonia still: an astronaut and a man walk across a vast desert flat toward a parked car" },
+      { src: "images/paeonia-still-2.jpg", alt: "Paeonia still: an older man glances back beside an astronaut in a white suit, bathed in violet light" },
+      { src: "images/paeonia-still-3.jpg", alt: "Paeonia still: an astronaut stands among slanted desert rocks under a violet sky" },
+      { src: "images/paeonia-still-4.jpg", alt: "Paeonia still: an astronaut rests on a rocky slope against a purple sky" },
+    ],
+    stillsRatio: "2.35",
   },
   {
     slug: "under-the-thicket",

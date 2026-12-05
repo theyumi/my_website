@@ -306,7 +306,6 @@ export const works: Work[] = [
     poster: { src: "https://static.wixstatic.com/media/da8026_49bbcaf16a3c4c10969093ac4a62d429~mv2.jpg", alt: "Dive Into the Blue poster, short film scored by composer Yusi Liu" },
     description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score – Short Film (Crystal Pine Award), International Sound & Film Music Festival.",
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
-    highlight: "The score won the Crystal Pine Award for Best Original Score – Short Film at the International Sound & Film Music Festival. IMDb lists 14 award wins for the film, which screened at the Boston Asian American Film Festival and the Beijing Queer Film Festival.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
       { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
@@ -317,6 +316,9 @@ export const works: Work[] = [
       { src: "images/dive-into-the-blue-still-3.jpg", alt: "Dive Into the Blue still: Lan's mother in the doorway of her dark bedroom as Lan sits at a lamp-lit desk" },
     ],
     stillsRatio: "1.85",
+    tracks: [
+      { title: "Diving into the Unknown", src: "audio/dive-into-the-blue-diving-into-the-unknown.m4a", length: "0:47", about: "Free, lush piano drifts with her as she swims beneath the blue water: the sound of the freedom she finds under the surface." },
+    ],
   },
   {
     slug: "paeonia",

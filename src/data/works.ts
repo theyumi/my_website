@@ -253,7 +253,7 @@ export const works: Work[] = [
       { label: "Watch the trailer", href: "https://youtu.be/DvmEz1wI5ek" },
     ],
     tracks: [
-      { title: "Batsumaru", src: "audio/batsumaru.m4a", length: "1:07", excerpt: "1:29–2:36", about: "Cute and minimalist, like the boxes that wiggle as you click to solve each puzzle, with music that leaves plenty of room and space." },
+      { title: "Batsumaru", src: "audio/batsumaru.m4a", length: "1:07", excerpt: "1:29–2:36", about: "Music that leaves plenty of room and space, cute and minimalist like the boxes that wiggle as you solve each puzzle." },
     ],
   },
   {

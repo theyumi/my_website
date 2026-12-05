@@ -79,11 +79,11 @@ const jsonLd = [
 <div class="mono hero-kicker">Film · Game · Media composer — Seattle</div>
 <a class="hero-award mono" href="work-dive-into-the-blue.html">❦ Winner · Best Original Score, Short · ISFMF 2025</a>
 <div class="btns hero-btns"><a class="btn" href="contact.html">Start a project</a></div>
-<div class="heard mono"><span>Scores heard on</span><span>Netflix</span><span>Bilibili</span><span>KNKX</span><span>Steam</span><span>KCET / PBS</span></div>
+<div class="heard mono"><span>Scores heard on</span><span>Netflix</span><span>Bilibili</span><span>KNKX</span><span>Steam</span><span>KCET / PBS</span><a class="scroll-cue" href="#selected">Selected scores <span aria-hidden="true">↓</span></a></div>
 </div></section>
 
-<section><div class="wrap"><div class="kicker mono">Selected scores</div>
-<div class="headrow"><a class="btn" href="works.html">All works</a></div></div>
+<section id="selected"><div class="wrap"><div class="kicker mono">Selected scores</div>
+<div class="headrow"><a class="btn" href="works.html">All works</a><div class="rail-nav"><button type="button" class="rail-btn" data-dir="-1" aria-label="Previous posters">←</button><button type="button" class="rail-btn" data-dir="1" aria-label="Next posters">→</button></div></div></div>
 <div class="rail" tabindex="0" aria-label="Featured projects">{featured.map((work) => <a class="card" href={workUrl(work)}><div class="mat" style={`--c:${work.color}`}><Poster work={work} /><div class="cap"><strong>{work.title}</strong><span class="mono">{work.format} · {work.year}</span><span class="laurelcount">{caption(work.slug, work.details)}</span></div></div></a>)}</div></section>
 
 <section><div class="wrap"><div class="kicker mono">The work so far</div><h2>26 scores <i>and counting.</i></h2>

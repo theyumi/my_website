@@ -153,6 +153,44 @@ function jumpToHash(){
   var el = document.getElementById(id); if(el) el.scrollIntoView({behavior:'instant'}); // a smooth scroll gets cut off here
 }
 
+// Selected scores on the front page: the arrow buttons slide the poster row one
+// card at a time, and once per visit the row nudges when it first comes into
+// view, to show that it moves.
+function railNav(){
+  var rail = document.querySelector('.rail'); if(!rail) return;
+  var btns = document.querySelectorAll('.rail-btn');
+  var cards = rail.querySelectorAll('.card'); if(!cards.length) return;
+  function update(){
+    var box = rail.getBoundingClientRect();
+    btns.forEach(function(b){
+      b.disabled = b.dataset.dir < 0
+        ? cards[0].getBoundingClientRect().left >= box.left - 2
+        : cards[cards.length - 1].getBoundingClientRect().right <= box.right + 2;
+    });
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var step = cards[0].getBoundingClientRect().width + 28;
+      rail.scrollBy({left: step * Number(b.dataset.dir), behavior: 'smooth'});
+    });
+  });
+  rail.addEventListener('scroll', update, {passive: true});
+  addEventListener('resize', update);
+  update();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('railNudged')) return;
+  var io = new IntersectionObserver(function(entries){
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    if (rail.scrollLeft > 4) return;
+    sessionStorage.setItem('railNudged', '1');
+    setTimeout(function(){
+      rail.animate([{transform: 'none'}, {transform: 'translateX(-120px)', offset: .45}, {transform: 'translateX(12px)', offset: .75}, {transform: 'none'}],
+        {duration: 1400, easing: 'ease-in-out'});
+    }, 400);
+  }, {threshold: .5});
+  io.observe(rail);
+}
+
 document.addEventListener('astro:page-load', function(){
   posterFallback();
   filterChips();
@@ -160,5 +198,6 @@ document.addEventListener('astro:page-load', function(){
   scoreLightbox();
   scoreSwipe();
   trackPlayers();
+  railNav();
   jumpToHash();
 });

@@ -41,6 +41,12 @@ a{color:inherit}img{max-width:100%;display:block}
 .btn.solid{background:var(--ink);color:var(--paper)}.btn:hover{background:var(--butter);color:var(--ink)}
 .heard{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;padding-top:18px;border-top:1px solid var(--ink)}
 
+/* front page: the cue at the foot of the hero that leads down to Selected scores */
+.scroll-cue{margin-left:auto;display:inline-flex;align-items:center;gap:8px;color:var(--paper);text-decoration:none;letter-spacing:.12em;text-transform:uppercase}
+.scroll-cue span{display:inline-block;font-size:16px;animation:cue-bob 1.8s ease-in-out infinite}
+.scroll-cue:hover{color:var(--butter)}
+@keyframes cue-bob{0%,100%{transform:none}50%{transform:translateY(5px)}}
+
 /* sections */
 section{padding:clamp(64px,9vw,128px) 0}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px}.kicker::before{content:"";width:44px;height:1.5px;background:var(--ink)}
@@ -64,6 +70,10 @@ h2 i,h1 i{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
 
 /* featured rail */
 .rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:48px clamp(20px,4vw,48px) 36px;scrollbar-width:thin}
+.rail-nav{display:flex;gap:10px}
+.rail-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;transition:background .2s,opacity .2s}
+.rail-btn:hover:not(:disabled){background:var(--butter)}
+.rail-btn:disabled{opacity:.25;cursor:default}
 .card{flex:0 0 min(78vw,330px);scroll-snap-align:center;text-decoration:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .card:nth-child(odd){transform:rotate(-2.2deg)}.card:nth-child(even){transform:rotate(1.8deg) translateY(22px)}
 .card:hover,.card:focus-visible{transform:rotate(0) translateY(-8px)}
@@ -238,5 +248,5 @@ footer{background:var(--ink);color:var(--paper);padding:72px 0 32px;margin-top:0
 footer .cols{display:flex;flex-wrap:wrap;gap:24px 64px;}
 footer .cols div{display:flex;flex-direction:column;gap:2px}footer .cols a{padding:6px 0;text-decoration:none}footer .cols a:hover{color:var(--butter)}
 footer .mono{color:var(--sage)}
-@media (prefers-reduced-motion:reduce){.hero-bg{display:none}.card{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.scroll-cue span{animation:none}.hero-bg{display:none}.card{transition:none}html{scroll-behavior:auto}}
 @media (max-width:640px){.row .ty,.row .di{flex-basis:auto}.card:nth-child(even){transform:rotate(1.8deg)}.logo span{display:none}}

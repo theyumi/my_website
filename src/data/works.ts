@@ -311,6 +311,12 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
       { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
     ],
+    stills: [
+      { src: "images/dive-into-the-blue-still-1.jpg", alt: "Dive Into the Blue still: a girl plunges into a pool in a burst of bubbles, seen from underwater" },
+      { src: "images/dive-into-the-blue-still-2.jpg", alt: "Dive Into the Blue still: Lan and her mother in a doctor's examination room" },
+      { src: "images/dive-into-the-blue-still-3.jpg", alt: "Dive Into the Blue still: Lan's mother in the doorway of her dark bedroom as Lan sits at a lamp-lit desk" },
+    ],
+    stillsRatio: "1.85",
   },
   {
     slug: "paeonia",

@@ -39,9 +39,9 @@ a{color:inherit}img{max-width:100%;display:block}
 .heard{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:44px;padding-top:18px;border-top:1px solid var(--ink)}
 
 /* front page: the button in the hero that leads down to Selected scores */
-.hero-cue{display:inline-flex;align-items:center;gap:14px;margin-top:32px;padding:16px 30px;border-radius:999px;background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--paper);font-size:19px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
-.hero-cue span{display:inline-block;font-size:22px;animation:cue-bob 1.6s ease-in-out infinite}
-.hero-cue:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--paper)}
+.hero-cue{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:11px 20px;border-radius:999px;background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);box-shadow:4px 4px 0 var(--paper);font-size:15px;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hero-cue span{display:inline-block;font-size:17px;animation:cue-bob 1.6s ease-in-out infinite}
+.hero-cue:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--paper)}
 @keyframes cue-bob{0%,100%{transform:none}50%{transform:translateY(5px)}}
 
 /* sections */

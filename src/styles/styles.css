@@ -113,15 +113,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .listen iframe.spotify{height:152px;border-radius:12px}
 .listen audio{width:100%}
 .listen figcaption{margin-top:8px;color:var(--soft)}
-.clip{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:48px;align-items:center;margin-top:18px}
+.clip{max-width:520px;margin-top:18px}
 .clip video{display:block;width:100%;height:auto;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:18px;background:#111}
-.clip-text p{margin:18px 0 0;font-size:17px;color:var(--soft)}
-.score-award{display:grid;gap:6px;padding:24px 26px;border:1.5px solid var(--ink);border-radius:18px;background:var(--butter);color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--ink)}
-.score-award:hover{background:var(--sage)}
-.score-award .mono{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.score-award strong{font-size:clamp(26px,3vw,40px);line-height:1;letter-spacing:-.03em}
-.score-award span:last-child{color:var(--soft)}
-@media (max-width:800px){.clip{grid-template-columns:1fr;gap:28px}}
 .tracks{display:grid;gap:14px;margin-top:18px;max-width:920px}
 .track{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);transition:background .2s}
 .track.on{background:var(--c,var(--butter))}

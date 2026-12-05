@@ -40,14 +40,12 @@ export interface Work {
   showLaurels?: boolean; // false hides the laurels section on the work page
 }
 
-// A short video with sound (e.g. a reel cut to the score), shown beside the
-// work's score awards. Video goes in public/video/, the poster in public/images/.
+// A short video with sound (e.g. a reel cut to the score), under "Watch & listen". Video goes in public/video/, the poster in public/images/.
 export interface Clip {
   src: string; // mp4
   poster: string; // frame shown before it plays
   width: number;
   height: number;
-  caption: string;
 }
 
 // A cue from the score, played on the work page. Files go in public/audio/.
@@ -191,7 +189,7 @@ export const works: Work[] = [
     ],
     stills: [
       { src: "images/flamingo-in-the-garden-still-hospital.jpg", alt: "Flamingo in the Garden still: a nurse mops the steps of a pink Moroccan hospital" },
-      { src: "images/flamingo-in-the-garden-clip.jpg", video: "images/flamingo-in-the-garden-clip.mp4", alt: "Flamingo in the Garden clip: a palace garden, rolling green hills, then a hand slipping under blue water" },
+      { src: "images/flamingo-in-the-garden-clip.jpg", video: "video/flamingo-in-the-garden-clip.mp4", alt: "Flamingo in the Garden clip: a palace garden, rolling green hills, then a hand slipping under blue water" },
       { src: "images/flamingo-in-the-garden-still-glass.jpg", alt: "Flamingo in the Garden still: a doctor seen through a glass of water in the palace garden" },
       { src: "images/flamingo-in-the-garden-still-doors.jpg", alt: "Flamingo in the Garden still: she runs through glowing doors decorated with flamingos" },
     ],
@@ -309,12 +307,11 @@ export const works: Work[] = [
     description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score – Short Film (Crystal Pine Award), International Sound & Film Music Festival.",
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
     highlight: "The score won the Crystal Pine Award for Best Original Score – Short Film at the International Sound & Film Music Festival. IMDb lists 14 award wins for the film, which screened at the Boston Asian American Film Festival and the Beijing Queer Film Festival.",
-    clip: { src: "video/dive-into-the-blue-reel.mp4", poster: "images/dive-into-the-blue-reel.jpg", width: 720, height: 720, caption: "A 35-second reel cut to the award-winning score. Turn the sound on." },
+    clip: { src: "video/dive-into-the-blue-reel.mp4", poster: "images/dive-into-the-blue-reel.jpg", width: 720, height: 720 },
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
       { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_1efb50d552bd4a89967ef3521dbc1af9~mv2.jpg", alt: "Dive Into the Blue still, music by Yusi Liu" },
   },
   {
     slug: "paeonia",

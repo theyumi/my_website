@@ -31,6 +31,8 @@ a{color:inherit}img{max-width:100%;display:block}
 .hero .heard{border-top-color:rgba(251,242,237,.5)}
 .hero .hero-kicker{margin-top:22px;font-size:13px;letter-spacing:.18em;color:rgba(251,242,237,.85)}
 .hero .hero-btns{margin-top:36px}
+.hero .hero-award{display:inline-block;margin-top:18px;padding:8px 14px;border:1px solid rgba(251,242,237,.6);border-radius:999px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);text-decoration:none}
+.hero .hero-award:hover{background:var(--butter);border-color:var(--butter);color:var(--ink)}
 .hero .wrap{position:relative;width:100%;padding-top:120px;padding-bottom:48px}
 .hero h1{margin:0;font-family:"Allura",var(--serif);font-size:clamp(70px,13vw,200px);line-height:1.05;letter-spacing:0;font-weight:400}
 .hero h1 i{font-family:inherit;font-style:normal;font-weight:400;letter-spacing:inherit;padding-right:0}
@@ -111,6 +113,15 @@ a.row:hover{background:var(--c,var(--butter))}
 .listen iframe.spotify{height:152px;border-radius:12px}
 .listen audio{width:100%}
 .listen figcaption{margin-top:8px;color:var(--soft)}
+.clip{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:48px;align-items:center;margin-top:18px}
+.clip video{display:block;width:100%;height:auto;aspect-ratio:1;border:1.5px solid var(--ink);border-radius:18px;background:#111}
+.clip-text p{margin:18px 0 0;font-size:17px;color:var(--soft)}
+.score-award{display:grid;gap:6px;padding:24px 26px;border:1.5px solid var(--ink);border-radius:18px;background:var(--butter);color:var(--ink);text-decoration:none;box-shadow:6px 6px 0 var(--ink)}
+.score-award:hover{background:var(--sage)}
+.score-award .mono{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.score-award strong{font-size:clamp(26px,3vw,40px);line-height:1;letter-spacing:-.03em}
+.score-award span:last-child{color:var(--soft)}
+@media (max-width:800px){.clip{grid-template-columns:1fr;gap:28px}}
 .tracks{display:grid;gap:14px;margin-top:18px;max-width:920px}
 .track{display:flex;gap:20px;align-items:flex-start;padding:20px 22px;border:1.5px solid var(--ink);border-radius:18px;background:var(--paper);transition:background .2s}
 .track.on{background:var(--c,var(--butter))}

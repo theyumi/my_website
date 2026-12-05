@@ -31,7 +31,7 @@ const jsonLd = [
 >
 <section><div class="wrap"><div class="kicker mono">Awards &amp; festivals</div>
 <h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">The laurel <i>wall.</i></h1>
-<p class="lede">{winners.length} wins and {nominees.length} nominations for films, series and games with music by Yusi Liu. Every laurel links to the festival or press source.</p>
+<p class="lede">{winners.length} wins and {nominees.length} nominations for films, series and games with music by Yusi Liu. Laurels link to the festival or press source where one is published.</p>
 {scoreWins.length > 0 && <><h2 style="font-size:clamp(32px,4vw,56px);margin-top:72px">For the score</h2><p class="lede" style="margin-top:12px">Awards for Yusi&rsquo;s music itself.</p><div class="laurels" style="margin-top:28px">{scoreWins.map((laurel) => <Laurel laurel={laurel} />)}</div></>}
 <h2 style="font-size:clamp(32px,4vw,56px);margin-top:88px">Winners</h2><div class="laurels" style="margin-top:28px">{productionWins.map((laurel) => <Laurel laurel={laurel} />)}</div>
 <h2 style="font-size:clamp(32px,4vw,56px);margin-top:88px">Nominations</h2><div class="laurels" style="margin-top:28px">{nominees.map((laurel) => <Laurel laurel={laurel} />)}</div>

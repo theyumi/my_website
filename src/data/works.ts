@@ -368,7 +368,7 @@ export const works: Work[] = [
       { src: "images/tulpa-still-1.jpg", alt: "Tulpa still: two teenage boys lie side by side under a mosquito net at night" },
     ],
     tracks: [
-      { title: "Tulpa", src: "audio/tulpa.m4a", length: "0:50", excerpt: "1:30–2:20", about: "An excerpt from the score, which follows a lonely boy and the friend he imagines into being." },
+      { title: "Tulpa", src: "audio/tulpa.m4a", length: "0:50", excerpt: "1:30–2:20", about: "Atmospheric and dramatic, with driving synths that follow a lonely boy and the friend he imagines into being." },
     ],
   },
   {

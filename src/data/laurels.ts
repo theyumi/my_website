@@ -9,7 +9,7 @@ export interface Laurel {
   status: Status;
   award: string;
   festival: string;
-  href: string; // festival or press source
+  href?: string; // festival or press source; without one the laurel is not a link
   home?: number; // position on the front page
   score?: boolean; // an award for the music itself, featured first on the awards page
   img?: string; // the festival's own laurel, in public/images/laurels/ (ink on transparent)
@@ -45,9 +45,26 @@ export const laurels: Laurel[] = [
   { work: "a-roadside-banquet", status: "Nominee", award: "Best International Short, Drama", festival: "NewFilmmakers LA Awards", href: "https://variety.com/2025/film/news/newfilmmakers-la-nominees-jury-1236395681/" },
   { work: "a-roadside-banquet", status: "Nominee", award: "Narrative Short", festival: "Seattle Asian American Film Festival 2024", href: "https://seattleaaff.org/2023-11/2024-saaff-awards/" },
   { work: "a-roadside-banquet", status: "Nominee", award: "Young Director Award", festival: "YDA", href: "https://www.filmindependent.org/talent/peiqi-peng/", img: "a-roadside-banquet-yda.png" },
+  { work: "a-roadside-banquet", status: "Nominee", award: "Finalist", festival: "Fine Cut Festival of Films 2023", img: "a-roadside-banquet-fine-cut.png" },
   { work: "dive-into-the-blue", status: "Nominee", award: "Best of Fest", festival: "10th Annual Top Shorts 2024", href: "https://www.topshorts.net/post/10annual" },
   { work: "tulpa", status: "Nominee", award: "Nominee", festival: "Tietê International Film Awards", href: "https://film.sva.edu/alumni-blog-chun-chieh-wang/", img: "tulpa-tiete.png" },
   { work: "a-roadside-banquet", status: "Selection", award: "American Pavilion Showcase", festival: "Cannes 2024", href: "https://www.filmindependent.org/talent/peiqi-peng/" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Main Competition", festival: "FIRST International Film Festival Xining 2023", img: "a-roadside-banquet-first.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Cleveland International Film Festival", img: "a-roadside-banquet-cleveland.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Los Angeles Asian Pacific Film Festival 2023", img: "a-roadside-banquet-laapff.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Newport Beach Film Festival 2023", img: "a-roadside-banquet-newport-beach.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "46th Asian American International Film Festival, New York 2023", img: "a-roadside-banquet-aaiff.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "New Orleans Film Festival 2023", img: "a-roadside-banquet-new-orleans.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "BendFilm Festival 2023", img: "a-roadside-banquet-bendfilm.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "San Diego Asian Film Festival 2023", img: "a-roadside-banquet-sdaff.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Sarasota Film Festival 2023", img: "a-roadside-banquet-sarasota.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Catalina Film Festival 2023", img: "a-roadside-banquet-catalina.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Houston Asian American & Pacific Islander Film Festival 2023", img: "a-roadside-banquet-houston.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Topaz Film Festival 2023", img: "a-roadside-banquet-topaz.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Bolton International Film Festival 2023", img: "a-roadside-banquet-bolton.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Isiphethu International Student Film Festival 2023", img: "a-roadside-banquet-isiphethu.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "Katra Film Series 2023", img: "a-roadside-banquet-katra.png" },
+  { work: "a-roadside-banquet", status: "Selection", award: "Official Selection", festival: "The Valley Film Festival 2023", img: "a-roadside-banquet-valley.png" },
   { work: "paeonia", status: "Selection", award: "Official Selection", festival: "AFI FEST 2023", href: "https://www.afi.com/press/afi-fest-2023-announces-full-festival-lineup/" },
   { work: "under-the-thicket", status: "Selection", award: "Official Selection", festival: "Suzanne Awards (Blender Festival) 2024", href: "https://www.calebworcester.com/underthethicket", img: "under-the-thicket-suzanne.png" },
   { work: "under-the-thicket", status: "Selection", award: "Official Selection", festival: "Kansas City Underground Film Festival 2024", href: "https://www.calebworcester.com/underthethicket", img: "under-the-thicket-kcuff.png" },

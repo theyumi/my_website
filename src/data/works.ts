@@ -303,7 +303,7 @@ export const works: Work[] = [
     by: "Dir. Ge Gao",
     color: "#E7EAF4",
     poster: { src: "https://static.wixstatic.com/media/da8026_49bbcaf16a3c4c10969093ac4a62d429~mv2.jpg", alt: "Dive Into the Blue poster, short film scored by composer Yusi Liu" },
-    description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score – Short Film (Crystal Pine Award), International Sound & Film Music Festival.",
+    description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score, Short (Crystal Pine Awards 2025), International Sound & Film Music Festival.",
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },

@@ -49,7 +49,7 @@ section{padding:clamp(64px,9vw,128px) 0}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px}.kicker::before{content:"";width:44px;height:1.5px;background:var(--ink)}
 h2{margin:0;font-size:clamp(40px,6.6vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:800}
 h2 i,h1 i{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-.lede{max-width:640px;font-size:20px;margin:24px 0 0}
+.lede{max-width:600px;font-size:17px;margin:20px 0 0}
 .headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 
 /* poster */
@@ -105,13 +105,13 @@ a.laurel:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
 .chip{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .rows{border-top:1.5px solid var(--ink)}
-.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:18px 8px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
 a.row:hover{background:var(--c,var(--butter))}
-.row .y{flex:0 0 64px}.row .ti{flex:1 1 320px;font-size:clamp(26px,3.6vw,50px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.row .y{flex:0 0 64px}.row .ti{flex:1 1 320px;font-size:clamp(22px,2.6vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1}
 .row .ti small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.6em;letter-spacing:0;margin-left:12px;color:var(--soft)}
 .row .ty{flex:0 0 190px}.row .di{flex:0 1 240px;color:var(--soft)}
 .row .lw{flex:0 0 auto;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px}
-.row.plain{padding:14px 8px}.row.plain .ti{font-size:clamp(20px,2.2vw,28px)}
+.row.plain{padding:12px 8px}.row.plain .ti{font-size:clamp(18px,1.8vw,23px)}
 /* the filter chips hide rows with the hidden attribute; keep that over .row{display:flex} */
 [hidden]{display:none!important}
 /* concert pieces */
@@ -162,7 +162,7 @@ a.row:hover{background:var(--c,var(--butter))}
 .piece-text h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .piece-text h2 small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:10px;color:var(--soft)}
 .piece-text .in{margin:18px 0 0;color:var(--soft)}
-.piece-text .pn{font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:16px 0 0;max-width:560px}
+.piece-text .pn{font-size:16px;line-height:1.55;margin:16px 0 0;max-width:560px}
 .piece-text .go{display:inline-block;margin-top:28px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;background:var(--c);text-decoration:none;transition:background .2s,color .2s}
 .piece-text .go:hover{background:var(--ink);color:var(--paper)}
 .piece-page{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in;transform:rotate(1.5deg);box-shadow:8px 8px 0 var(--c);transition:transform .3s}
@@ -217,6 +217,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .split.fit .facts div{flex-basis:120px;padding:12px 12px 12px 0}
 .split.fit .facts dd{font-size:17px}
 .split.fit .syn{font-size:clamp(18px,1.6vw,22px);line-height:1.4;margin-bottom:14px}
+/* program notes on a concert piece page, in the same text as the About bio */
+.syn.note{font-family:var(--display);font-size:16px;line-height:1.55;max-width:620px}
 .split.fit .note{font-size:16px;max-width:620px;margin:0;color:var(--soft)}
 .split.fit .btns{margin-top:auto;padding-top:24px}
 .band{background:var(--c);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin-top:88px}
@@ -234,8 +236,15 @@ td.t small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(
 /* about / contact */
 .two{display:flex;flex-wrap:wrap;gap:48px 80px;align-items:flex-start}
 .two>*{flex:1 1 340px;min-width:0}
+/* the big title at the top of Works, Awards and Concert */
+.page-title{margin:0;font-size:clamp(44px,6.5vw,104px);line-height:.9;letter-spacing:-.05em;font-weight:800}
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:0}
 .prose p{margin:0 0 18px;font-size:19px;max-width:620px}
+/* the About bio, a little smaller */
+.bio p{font-size:16px;line-height:1.55;margin-bottom:14px}
+/* the buttons sit at the bottom of the column, level with the bottom of the portrait */
+.bio{display:flex;flex-direction:column}
+.bio .btns{margin-top:auto;padding-top:18px}
 .links{display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
 .links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-.03em}
 .links a:hover{background:var(--butter)}.links a span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;font-weight:400;text-transform:uppercase;color:var(--soft)}

@@ -75,7 +75,7 @@ const jsonLd = [
 <div class="crumb mono"><a href="concert.html">Concert</a> / {piece.title}</div>
 <h1>{piece.title}{piece.zh && <small lang="zh">{piece.zh}</small>}</h1>
 <div class="concert-top"><dl class="facts">{facts.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-{piece.note && <div class="kicker mono" style="margin-top:8px">Program note</div>}{piece.note && <p class="syn" style="margin-top:14px">{piece.note}</p>}
+{piece.note && <div class="kicker mono" style="margin-top:8px">Program note</div>}{piece.note && <p class="syn note" style="margin-top:14px">{piece.note}</p>}
 {(piece.links?.length || piece.scorePdf) && <div class="btns">{piece.scorePdf && <a class="btn solid" href={piece.scorePdf} target="_blank" rel="noopener">Perusal score (PDF)</a>}{piece.links?.map((link) => <a class="btn" href={link.href} rel="noopener">{link.label}</a>)}</div>}</div>
 </div>
 <div class="wrap" id="listen" style="padding-top:72px"><div class="kicker mono">Listen</div>{piece.recordings && piece.recordings.length > 0

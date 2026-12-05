@@ -25,11 +25,8 @@ const jsonLd = [
   current="concert"
   jsonLd={jsonLd}
 >
-<section><div class="wrap"><div class="kicker mono">Concert</div>
-<h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Concert works <i>for the hall.</i></h1>
-{pieces.length > 0
-  ? <p class="lede">The first page of music from each score is below; click it to read up close. Open a piece for its recording and more of the score.</p>
-  : <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
+<section><div class="wrap"><h1 class="kicker mono" style="font-weight:inherit;margin-top:0">Concert works</h1>
+{pieces.length === 0 && <p class="lede">Scores and recordings of Yusi&rsquo;s concert music are coming soon.</p>}
 <div class="pieces">{pieces.map((piece) => {
   const page = firstMusicPage(piece);
   return <article class:list={['piece', { wide: page.width > page.height }]} style={`--c:${piece.color}`}>

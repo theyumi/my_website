@@ -277,6 +277,9 @@ export const works: Work[] = [
       { src: "images/my-wiggly-friend-still-3.jpg", alt: "My Wiggly Friend still: a blue-and-white bowl of rice noodles on an old stone bridge at dusk" },
       { src: "images/my-wiggly-friend-still-4.jpg", alt: "My Wiggly Friend still: cinnamon bark, bay leaves and spices toasting for the broth" },
     ],
+    tracks: [
+      { title: "My Wiggly Friend", src: "audio/my-wiggly-friend.mp3", length: "1:59", about: "Relaxed, cheerful jazz for the simple joy of sitting down to a good bowl of noodles." },
+    ],
   },
   {
     slug: "dive-into-the-blue",

@@ -162,7 +162,7 @@ a.row:hover{background:var(--c,var(--butter))}
 .piece-text h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
 .piece-text h2 small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:10px;color:var(--soft)}
 .piece-text .in{margin:18px 0 0;color:var(--soft)}
-.piece-text .pn{font-family:var(--serif);font-size:clamp(19px,1.8vw,24px);line-height:1.35;margin:16px 0 0;max-width:560px}
+.piece-text .pn{font-size:16px;line-height:1.55;margin:16px 0 0;max-width:560px}
 .piece-text .go{display:inline-block;margin-top:28px;border:1.5px solid var(--ink);border-radius:999px;padding:9px 16px;background:var(--c);text-decoration:none;transition:background .2s,color .2s}
 .piece-text .go:hover{background:var(--ink);color:var(--paper)}
 .piece-page{display:block;background:#fff;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;cursor:zoom-in;transform:rotate(1.5deg);box-shadow:8px 8px 0 var(--c);transition:transform .3s}
@@ -217,6 +217,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .split.fit .facts div{flex-basis:120px;padding:12px 12px 12px 0}
 .split.fit .facts dd{font-size:17px}
 .split.fit .syn{font-size:clamp(18px,1.6vw,22px);line-height:1.4;margin-bottom:14px}
+/* program notes on a concert piece page, in the same text as the About bio */
+.syn.note{font-family:var(--display);font-size:16px;line-height:1.55;max-width:620px}
 .split.fit .note{font-size:16px;max-width:620px;margin:0;color:var(--soft)}
 .split.fit .btns{margin-top:auto;padding-top:24px}
 .band{background:var(--c);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);margin-top:88px}

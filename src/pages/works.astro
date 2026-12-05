@@ -30,7 +30,7 @@ const winsLabel = (wins: number) => `❦ ${wins} ${wins === 1 ? 'win' : 'wins'}`
   jsonLd={jsonLd}
 >
 <section><div class="wrap"><div class="kicker mono">Works</div>
-<h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">Scores for film, games <i>&amp; everything between.</i></h1>
+<h1 class="page-title">Scores for film, games <i>&amp; everything between.</i></h1>
 <p class="lede">Twelve projects with their own pages: synopsis, credits, awards and where to listen. Every other title Yusi has scored is under <a href="#more-credits">More credits</a>, further down. Also on <a href="https://www.imdb.com/name/nm12667183/" rel="noopener">IMDb</a>.</p>
 <div class="chips" role="group" aria-label="Filter by kind"><button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button><button class="chip" type="button" data-f="film" aria-pressed="false">Film</button><button class="chip" type="button" data-f="animation" aria-pressed="false">Animation</button><button class="chip" type="button" data-f="documentary" aria-pressed="false">Documentary</button><button class="chip" type="button" data-f="games" aria-pressed="false">Games</button></div><div class="rows">{works.map((work) => {
   const wins = winsFor(work.slug);

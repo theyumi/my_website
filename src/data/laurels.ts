@@ -21,7 +21,7 @@ export const winsFor = (slug: string) =>
   laurelsFor(slug).filter((l) => l.status === 'Winner').length;
 
 export const laurels: Laurel[] = [
-  { work: "dive-into-the-blue", status: "Winner", award: "Best Original Score – Short Film", festival: "Crystal Pine Award, International Sound & Film Music Festival", href: "https://www.instagram.com/p/DOSY_1uDIh1/", score: true },
+  { work: "dive-into-the-blue", status: "Winner", award: "Best Original Score, Short", festival: "Crystal Pine Awards, International Sound & Film Music Festival 2025", href: "https://www.instagram.com/p/DOSY_1uDIh1/", score: true },
   { work: "our-home", status: "Winner", award: "Best New Director", festival: "Palermo Independent International Film Festival, Italy", href: "http://iguangming.sznews.com/content/2025-08/07/content_31655635.htm", home: 3, img: "our-home-palermo.png" },
   { work: "our-home", status: "Winner", award: "Best Emerging Director", festival: "Sweden International Film Festival", href: "https://www.chaozhou.gov.cn/ywdt/czyw/content/post_3953806.html", img: "our-home-sweden-winner.png" },
   { work: "our-home", status: "Winner", award: "Best First Feature Director", festival: "Toronto Independent Film Festival", href: "https://baike.baidu.com/item/%E5%90%B4%E4%BD%B3/64778871", img: "our-home-toronto.png" },

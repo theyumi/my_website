@@ -182,6 +182,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .proj{padding:clamp(40px,6vw,88px) 0 0}
 .crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .proj h1{margin:20px 0 0;font-size:clamp(52px,10vw,168px);line-height:.86;letter-spacing:-.055em;font-weight:800}
+.score-badge{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:28px 0 0;padding:12px 20px;background:var(--butter);border:1.5px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink)}
+.score-badge span:last-child{text-transform:none;letter-spacing:.02em;font-size:12.5px;opacity:.75}
 .proj h1 small{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:.32em;letter-spacing:0;margin-top:18px}
 .split{display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:56px;align-items:flex-start}
 .split .l{flex:1 1 300px;max-width:440px;transform:rotate(-2deg)}

@@ -114,6 +114,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .row.plain{padding:12px 8px}.row.plain .ti{font-size:clamp(18px,1.8vw,23px)}
 /* the filter chips hide rows with the hidden attribute; keep that over .row{display:flex} */
 [hidden]{display:none!important}
+/* read by screen readers and search engines, not shown */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* concert pieces */
 .concert-top{margin-top:56px;max-width:920px}
 .listen{display:grid;gap:22px;margin-top:18px;max-width:920px}

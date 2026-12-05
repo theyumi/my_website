@@ -23,7 +23,6 @@ export const winsFor = (slug: string) =>
 export const laurels: Laurel[] = [
   { work: "dive-into-the-blue", status: "Winner", award: "Best Original Score – Short Film", festival: "Crystal Pine Award, International Sound & Film Music Festival", href: "https://www.instagram.com/p/DOSY_1uDIh1/", score: true },
   { work: "our-home", status: "Winner", award: "Best New Director", festival: "Palermo Independent International Film Festival, Italy", href: "http://iguangming.sznews.com/content/2025-08/07/content_31655635.htm", home: 3, img: "our-home-palermo.png" },
-  { work: "our-home", status: "Winner", award: "Best Asian Director", festival: "Moscow Asian Film Festival", href: "http://iguangming.sznews.com/content/2025-05/08/content_31561576.htm" },
   { work: "our-home", status: "Winner", award: "Best Emerging Director", festival: "Sweden International Film Festival", href: "https://www.chaozhou.gov.cn/ywdt/czyw/content/post_3953806.html", img: "our-home-sweden-winner.png" },
   { work: "our-home", status: "Winner", award: "Best First Feature Director", festival: "Toronto Independent Film Festival", href: "https://baike.baidu.com/item/%E5%90%B4%E4%BD%B3/64778871", img: "our-home-toronto.png" },
   { work: "a-roadside-banquet", status: "Winner", award: "Best Student Film", festival: "Durban International Film Festival 2023", href: "https://ccadiff.ukzn.ac.za/durban-international-film-festival-announces-2023-awards-winners/", home: 2 },
@@ -41,6 +40,7 @@ export const laurels: Laurel[] = [
   { work: "flamingo-in-the-garden", status: "Winner", award: "Best Director", festival: "Animation Screenings Film Festival, 7th edition", href: "https://www.livescreeningsfilmfestival.com/event/the-7th-edition-animation" },
   { work: "flamingo-in-the-garden", status: "Winner", award: "Outstanding Achievement, Animation Short", festival: "Indie Short Fest, April–May 2026", href: "https://indieshortfest.com/award-winners-april-may-2026/" },
   { work: "our-home", status: "Nominee", award: "Best Foreign Language Film", festival: "Sweden International Film Festival", href: "https://view.inews.qq.com/a/20250507A091P100", img: "our-home-sweden-selection.png" },
+  { work: "our-home", status: "Nominee", award: "Finalist", festival: "Moscow Asian Film Festival 2025", img: "our-home-moscow.png" },
   { work: "a-roadside-banquet", status: "Nominee", award: "Best Narrative Short", festival: "Hawaii International Film Festival 2023", href: "https://www.imdb.com/event/ev0000315/2023/1/", img: "a-roadside-banquet-hiff.png" },
   { work: "a-roadside-banquet", status: "Nominee", award: "Best International Short, Drama", festival: "NewFilmmakers LA Awards", href: "https://variety.com/2025/film/news/newfilmmakers-la-nominees-jury-1236395681/" },
   { work: "a-roadside-banquet", status: "Nominee", award: "Narrative Short", festival: "Seattle Asian American Film Festival 2024", href: "https://seattleaaff.org/2023-11/2024-saaff-awards/" },

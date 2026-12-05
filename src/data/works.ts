@@ -167,7 +167,7 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-elk.jpg", video: "video/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
     tracks: [
-      { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A jazz piano opening of rich harmonies that keep rising and falling, half melody and half texture, painting the beauty of the Montana landscape." },
+      { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A jazz piano opening of rich harmonies that keep rising and falling, painting the beauty of the Montana landscape." },
     ],
   },
   {

@@ -308,7 +308,7 @@ export const works: Work[] = [
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
-      { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
+      { label: "Learn more", href: "https://www.instagram.com/dive_into_the_blue_film" },
     ],
     stills: [
       { src: "images/dive-into-the-blue-still-1.jpg", alt: "Dive Into the Blue still: a girl plunges into a pool in a burst of bubbles, seen from underwater" },

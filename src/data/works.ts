@@ -361,9 +361,8 @@ export const works: Work[] = [
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/1f7wFG1RqmxusxfzKcM7jq" },
       { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=6_fmpfJgtsA" },
-      { label: "Film website", href: "https://www.chunchiehfilm.com/tulpa" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_0aad34aaec834040bdff31e96ab79ab6~mv2.jpg", alt: "Tulpa still, music by Yusi Liu" },
+    still: { src: "images/tulpa-still-1.jpg", alt: "Tulpa still: two teenage boys lie side by side under a mosquito net at night" },
   },
   {
     slug: "foodie-adventure",

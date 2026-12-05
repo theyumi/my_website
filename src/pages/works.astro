@@ -29,10 +29,8 @@ const winsLabel = (wins: number) => `❦ ${wins} ${wins === 1 ? 'win' : 'wins'}`
   current="works"
   jsonLd={jsonLd}
 >
-<section><div class="wrap"><div class="kicker mono">Works</div>
-<h1 class="page-title">Scores for film, games <i>&amp; everything between.</i></h1>
-<p class="lede">Twelve projects with their own pages: synopsis, credits, awards and where to listen. Every other title Yusi has scored is under <a href="#more-credits">More credits</a>, further down. Also on <a href="https://www.imdb.com/name/nm12667183/" rel="noopener">IMDb</a>.</p>
-<div class="chips" role="group" aria-label="Filter by kind"><button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button><button class="chip" type="button" data-f="film" aria-pressed="false">Film</button><button class="chip" type="button" data-f="animation" aria-pressed="false">Animation</button><button class="chip" type="button" data-f="documentary" aria-pressed="false">Documentary</button><button class="chip" type="button" data-f="games" aria-pressed="false">Games</button></div><div class="rows">{works.map((work) => {
+<section><div class="wrap"><h1 class="vh">Works</h1>
+<div class="chips" style="margin-top:0" role="group" aria-label="Filter by kind"><button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button><button class="chip" type="button" data-f="film" aria-pressed="false">Film</button><button class="chip" type="button" data-f="animation" aria-pressed="false">Animation</button><button class="chip" type="button" data-f="documentary" aria-pressed="false">Documentary</button><button class="chip" type="button" data-f="games" aria-pressed="false">Games</button></div><div class="rows">{works.map((work) => {
   const wins = winsFor(work.slug);
   return <a class="row" href={workUrl(work)} data-kind={work.kind} data-title={work.title} data-meta={`${work.format} · ${work.year}`} data-c={work.color} data-img={work.poster?.src ?? ''} style={`--c:${work.color}`}><span class="y mono">{work.year}</span><span class="ti">{work.title}{work.zh && <small lang="zh">{work.zh}</small>}</span><span class="ty mono">{work.format}</span><span class="di">{work.by}</span>{wins > 0 && <span class="lw mono">{winsLabel(wins)}</span>}</a>;
 })}</div>

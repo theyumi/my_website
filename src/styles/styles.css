@@ -114,6 +114,8 @@ a.row:hover{background:var(--c,var(--butter))}
 .row.plain{padding:12px 8px}.row.plain .ti{font-size:clamp(18px,1.8vw,23px)}
 /* the filter chips hide rows with the hidden attribute; keep that over .row{display:flex} */
 [hidden]{display:none!important}
+/* read by screen readers and search engines, not shown */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* concert pieces */
 .concert-top{margin-top:56px;max-width:920px}
 .listen{display:grid;gap:22px;margin-top:18px;max-width:920px}
@@ -189,11 +191,11 @@ a.row:hover{background:var(--c,var(--butter))}
 .proj{padding:clamp(40px,6vw,88px) 0 0}
 .crumb a{text-decoration:none}.crumb a:hover{text-decoration:underline}
 .proj h1{margin:20px 0 0;font-size:clamp(52px,10vw,168px);line-height:.86;letter-spacing:-.055em;font-weight:800}
-.score-badge{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:28px 0 0;padding:12px 20px;background:var(--butter);border:1.5px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink)}
+.score-badge{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:28px 0 0;padding:12px 20px;background:#F7C6C0;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;box-shadow:4px 4px 0 var(--ink)}
 /* the score badge pops in, a light sweeps across it and the flower sways */
-.score-badge{position:relative;overflow:hidden;animation:badge-in .7s cubic-bezier(.2,1.5,.4,1) .2s both,badge-nudge 3.6s ease-in-out 1s infinite}
-.score-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 47%,#fff 50%,rgba(255,255,255,.95) 53%,transparent 62%);transform:translateX(-110%);animation:badge-shine 3.6s ease-in-out 1s infinite;pointer-events:none}
-.score-badge .fl{display:inline-block;animation:badge-flower 3.6s ease-in-out 1s infinite}
+.score-badge{position:relative;overflow:hidden;animation:badge-in .7s cubic-bezier(.2,1.5,.4,1) .2s both,badge-nudge 1.8s ease-in-out .9s infinite}
+.score-badge::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.95) 47%,#fff 50%,rgba(255,255,255,.95) 53%,transparent 62%);transform:translateX(-110%);animation:badge-shine 1.8s ease-in-out .9s infinite;pointer-events:none}
+.score-badge .fl{display:inline-block;animation:badge-flower 1.8s ease-in-out .9s infinite}
 @keyframes badge-in{from{opacity:0;transform:translateY(14px) scale(.9) rotate(-2deg)}to{opacity:1;transform:none}}
 @keyframes badge-nudge{0%,45%,100%{transform:none}55%{transform:rotate(-1.2deg) scale(1.04)}65%{transform:rotate(.8deg) scale(1.04)}75%{transform:none}}
 @keyframes badge-shine{0%,45%{transform:translateX(-110%)}75%,100%{transform:translateX(110%)}}
@@ -241,7 +243,7 @@ td.t small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:0}
 .prose p{margin:0 0 18px;font-size:19px;max-width:620px}
 /* the About bio, a little smaller */
-.bio p{font-size:16px;line-height:1.55;margin-bottom:14px}
+.bio p{font-size:15px;line-height:1.6;margin-bottom:14px}
 /* the buttons sit at the bottom of the column, level with the bottom of the portrait */
 .bio{display:flex;flex-direction:column}
 .bio .btns{margin-top:auto;padding-top:18px}

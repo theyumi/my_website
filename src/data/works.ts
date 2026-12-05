@@ -41,7 +41,7 @@ export interface Work {
 }
 
 // A short video with sound (e.g. a reel cut to the score), shown beside the
-// work's score awards. Files go in public/images/.
+// work's score awards. Video goes in public/video/, the poster in public/images/.
 export interface Clip {
   src: string; // mp4
   poster: string; // frame shown before it plays
@@ -166,7 +166,7 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-1.jpg", alt: "Under the Thicket title card: a bird perched on a wooden sign in an autumn forest" },
       { src: "images/under-the-thicket-still-2.jpg", alt: "Under the Thicket still: the ghost walks through a sunlit autumn thicket" },
       { src: "images/under-the-thicket-still-3.jpg", alt: "Under the Thicket still: a pale moon rises over a misty hill and a lone tree" },
-      { src: "images/under-the-thicket-still-elk.jpg", video: "images/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
+      { src: "images/under-the-thicket-still-elk.jpg", video: "video/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
     tracks: [
       { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A lush, jazz-style opening texture paints the beauty of the Montana landscape." },
@@ -309,7 +309,7 @@ export const works: Work[] = [
     description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score – Short Film (Crystal Pine Award), International Sound & Film Music Festival.",
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
     highlight: "The score won the Crystal Pine Award for Best Original Score – Short Film at the International Sound & Film Music Festival. IMDb lists 14 award wins for the film, which screened at the Boston Asian American Film Festival and the Beijing Queer Film Festival.",
-    clip: { src: "images/dive-into-the-blue-reel.mp4", poster: "images/dive-into-the-blue-reel.jpg", width: 720, height: 720, caption: "A 35-second reel cut to the award-winning score. Turn the sound on." },
+    clip: { src: "video/dive-into-the-blue-reel.mp4", poster: "images/dive-into-the-blue-reel.jpg", width: 720, height: 720, caption: "A 35-second reel cut to the award-winning score. Turn the sound on." },
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
       { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },

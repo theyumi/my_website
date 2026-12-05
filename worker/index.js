@@ -1,9 +1,9 @@
-// Runs in front of the static site only for /audio/* (see run_worker_first in
+// Runs in front of the static site only for /audio/* and /video/* (see run_worker_first in
 // wrangler.jsonc); every other path is served straight from dist/.
 //
 // Static assets answer a range request ("Range: bytes=1000-") with the whole
 // file. Browsers need the requested part (206 Partial Content) to jump ahead
-// in a track, and Safari on iPhone needs it to play audio at all, so this cuts
+// in a track, and Safari on iPhone needs it to play audio or video at all, so this cuts
 // the requested bytes out of the file.
 export default {
   async fetch(request, env) {

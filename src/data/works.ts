@@ -356,7 +356,7 @@ export const works: Work[] = [
     color: "#CDD5C6",
     poster: { src: "https://static.wixstatic.com/media/da8026_fde9f118d2b340ea840ef81e22008b79~mv2.jpg", alt: "Tulpa poster, short film scored by composer Yusi Liu" },
     description: "Tulpa (2022), short film, Dir. Chun-Chieh Wang. Original music by composer Yusi Liu. Winner: Best Short Film, Los Angeles Film Awards.",
-    synopsis: "Buckling under school and a home full of arguments, a withdrawn student imagines a friend into being. The friend comforts him, then starts taking over.",
+    synopsis: "Struggling to succeed in school while his parents fight at home, Wang conjures a friend who offers comfort and stokes desire yet also confuses the line between imagination and reality.",
     highlight: "New York premiere at the Museum of the Moving Image's First Look festival, 2023.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/1f7wFG1RqmxusxfzKcM7jq" },

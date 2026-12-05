@@ -356,14 +356,20 @@ export const works: Work[] = [
     color: "#CDD5C6",
     poster: { src: "https://static.wixstatic.com/media/da8026_fde9f118d2b340ea840ef81e22008b79~mv2.jpg", alt: "Tulpa poster, short film scored by composer Yusi Liu" },
     description: "Tulpa (2022), short film, Dir. Chun-Chieh Wang. Original music by composer Yusi Liu. Winner: Best Short Film, Los Angeles Film Awards.",
-    synopsis: "Buckling under school and a home full of arguments, a withdrawn student imagines a friend into being. The friend comforts him, then starts taking over.",
+    synopsis: "Struggling to succeed in school while his parents fight at home, Wang conjures a friend who offers comfort and stokes desire yet also confuses the line between imagination and reality.",
     highlight: "New York premiere at the Museum of the Moving Image's First Look festival, 2023.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/1f7wFG1RqmxusxfzKcM7jq" },
       { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=6_fmpfJgtsA" },
-      { label: "Film website", href: "https://www.chunchiehfilm.com/tulpa" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_0aad34aaec834040bdff31e96ab79ab6~mv2.jpg", alt: "Tulpa still, music by Yusi Liu" },
+    stills: [
+      { src: "images/tulpa-still-2.jpg", alt: "Tulpa still: close-up of a teenage boy with his eyes closed" },
+      { src: "images/tulpa-still-3.jpg", alt: "Tulpa still: students in school uniforms crowd the sunlit windows of a classroom" },
+      { src: "images/tulpa-still-1.jpg", alt: "Tulpa still: two teenage boys lie side by side under a mosquito net at night" },
+    ],
+    tracks: [
+      { title: "Tulpa", src: "audio/tulpa.m4a", length: "0:50", excerpt: "1:30–2:20", about: "An excerpt from the score, which follows a lonely boy and the friend he imagines into being." },
+    ],
   },
   {
     slug: "foodie-adventure",

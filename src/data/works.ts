@@ -382,7 +382,7 @@ export const works: Work[] = [
     color: "#EDE9BD",
     poster: { src: "https://static.wixstatic.com/media/da8026_a25401808d4b4c67b543fe0efbf4f3b8~mv2.png", alt: "Foodie Adventure poster, game scored by composer Yusi Liu" },
     description: "Foodie Adventure (2023), game, Prod. Supernova Games. Original music by composer Yusi Liu.",
-    synopsis: "[ONE LINE ABOUT THE GAME AND THE MUSIC YOU WROTE FOR IT]",
+    synopsis: "A casual game from Supernova Games that sends players on a mouth-watering adventure through the world of food.",
     links: [
       { label: "Supernova Games", href: "https://www.gamesupernova.com/" },
     ],

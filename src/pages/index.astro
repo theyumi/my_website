@@ -81,7 +81,7 @@ const jsonLd = [
 <div class="heard mono"><span>Scores heard on</span><span>Netflix</span><span>Bilibili</span><span>KNKX</span><span>Steam</span><span>KCET / PBS</span></div>
 </div></section>
 
-<section id="selected"><div class="wrap"><div class="kicker mono">Selected scores</div>
+<section id="selected" aria-label="Selected scores"><div class="wrap">
 <div class="headrow"><a class="btn" href="works.html">All works</a><div class="rail-nav"><button type="button" class="rail-btn" data-dir="-1" aria-label="Previous posters">←</button><button type="button" class="rail-btn" data-dir="1" aria-label="Next posters">→</button></div></div></div>
 <div class="rail" tabindex="0" aria-label="Featured projects">{featured.map((work) => <a class="card" href={workUrl(work)}><div class="mat" style={`--c:${work.color}`}><Poster work={work} /><div class="cap"><strong>{work.title}</strong><span class="mono">{work.format} · {work.year}</span><span class="laurelcount">{caption(work.slug, work.details)}</span></div></div></a>)}</div></section>
 

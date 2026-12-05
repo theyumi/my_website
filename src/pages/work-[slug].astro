@@ -24,8 +24,9 @@ const url = new URL(workUrl(work), site).href;
 const absolute = (src: string) => new URL(src, site).href;
 const laurels = work.showLaurels === false ? [] : laurelsFor(work.slug);
 const wins = laurelsFor(work.slug).filter((l) => l.status === 'Winner');
-// Listen needs its own bottom space when nothing follows it before "Next score".
-const listenLast = !work.still && !work.stills && laurels.length === 0;
+// Listen needs its own bottom space when no stills follow it (the laurels band
+// and "Next score" start with a rule, not with space).
+const listenLast = !work.still && !work.stills;
 const title = `${work.title} (${work.year}) | Original Score by Yusi Liu`;
 const ogImage = work.ogImage ?? work.still?.src ?? (work.poster && absolute(work.poster.src));
 

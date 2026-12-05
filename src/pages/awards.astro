@@ -5,6 +5,8 @@ import { laurels } from '../data/laurels';
 import { getWork } from '../data/works';
 
 const winners = laurels.filter((l) => l.status === 'Winner');
+const scoreWins = winners.filter((l) => l.score);
+const productionWins = winners.filter((l) => !l.score);
 const nominees = laurels.filter((l) => l.status === 'Nominee');
 const others = laurels.filter((l) => l.status !== 'Winner' && l.status !== 'Nominee');
 
@@ -23,16 +25,17 @@ const jsonLd = [
 ---
 <Layout
   title="Awards & Festival Laurels | Films Scored by Yusi Liu"
-  description="18 award wins for films scored by composer Yusi Liu, including Best Sci-Fi at HollyShorts (Paeonia) and Best Student Film at Durban (A Roadside Banquet)."
+  description="Award-winning composer Yusi Liu: Best Original Score – Short Film at the International Sound & Film Music Festival (Dive Into the Blue), plus wins for her films at HollyShorts, Durban and more."
   current="awards"
   jsonLd={jsonLd}
 >
 <section><div class="wrap"><div class="kicker mono">Awards &amp; festivals</div>
 <h1 style="margin:0;font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:800">The laurel <i>wall.</i></h1>
 <p class="lede">{winners.length} wins and {nominees.length} nominations for films, series and games with music by Yusi Liu. Every laurel links to the festival or press source.</p>
-<h2 style="font-size:clamp(32px,4vw,56px);margin-top:72px">Winners</h2><div class="laurels" style="margin-top:28px">{winners.map((laurel) => <Laurel laurel={laurel} />)}</div>
+{scoreWins.length > 0 && <><h2 style="font-size:clamp(32px,4vw,56px);margin-top:72px">For the score</h2><p class="lede" style="margin-top:12px">Awards for Yusi&rsquo;s music itself.</p><div class="laurels" style="margin-top:28px">{scoreWins.map((laurel) => <Laurel laurel={laurel} />)}</div></>}
+<h2 style="font-size:clamp(32px,4vw,56px);margin-top:88px">Winners</h2><div class="laurels" style="margin-top:28px">{productionWins.map((laurel) => <Laurel laurel={laurel} />)}</div>
 <h2 style="font-size:clamp(32px,4vw,56px);margin-top:88px">Nominations</h2><div class="laurels" style="margin-top:28px">{nominees.map((laurel) => <Laurel laurel={laurel} />)}</div>
 <h2 style="font-size:clamp(32px,4vw,56px);margin-top:88px">Selections, platforms <i>&amp; press</i></h2><div class="laurels" style="margin-top:28px">{others.map((laurel) => <Laurel laurel={laurel} />)}</div>
-<p class="mono" style="margin-top:40px">Awards were given to the productions and their makers; Yusi Liu composed the original score for each.</p>
+<p class="mono" style="margin-top:40px">Apart from the score awards, awards were given to the productions and their makers; Yusi Liu composed the original score for each.</p>
 </div></section>
 </Layout>

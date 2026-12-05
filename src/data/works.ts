@@ -34,9 +34,18 @@ export interface Work {
   stills?: Image[]; // gallery of stills
   stillsRatio?: string; // shape of the stills tiles, e.g. "2.21" for widescreen; 16/9 when left out
   tracks?: Track[]; // cues that play on the page, under "Listen"
+  clip?: Clip; // short video with sound, under "Watch & listen"
   ogImage?: string; // social-preview image; defaults to the still, then the poster
   sameAs?: string[]; // structured-data links; defaults to the button links
   showLaurels?: boolean; // false hides the laurels section on the work page
+}
+
+// A short video with sound (e.g. a reel cut to the score), under "Watch & listen". Video goes in public/video/, the poster in public/images/.
+export interface Clip {
+  src: string; // mp4
+  poster: string; // frame shown before it plays
+  width: number;
+  height: number;
 }
 
 // A cue from the score, played on the work page. Files go in public/audio/.
@@ -155,7 +164,7 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-1.jpg", alt: "Under the Thicket title card: a bird perched on a wooden sign in an autumn forest" },
       { src: "images/under-the-thicket-still-2.jpg", alt: "Under the Thicket still: the ghost walks through a sunlit autumn thicket" },
       { src: "images/under-the-thicket-still-3.jpg", alt: "Under the Thicket still: a pale moon rises over a misty hill and a lone tree" },
-      { src: "images/under-the-thicket-still-elk.jpg", video: "images/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
+      { src: "images/under-the-thicket-still-elk.jpg", video: "video/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
     tracks: [
       { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A lush, jazz-style opening texture paints the beauty of the Montana landscape." },
@@ -180,7 +189,7 @@ export const works: Work[] = [
     ],
     stills: [
       { src: "images/flamingo-in-the-garden-still-hospital.jpg", alt: "Flamingo in the Garden still: a nurse mops the steps of a pink Moroccan hospital" },
-      { src: "images/flamingo-in-the-garden-clip.jpg", video: "images/flamingo-in-the-garden-clip.mp4", alt: "Flamingo in the Garden clip: a palace garden, rolling green hills, then a hand slipping under blue water" },
+      { src: "images/flamingo-in-the-garden-clip.jpg", video: "video/flamingo-in-the-garden-clip.mp4", alt: "Flamingo in the Garden clip: a palace garden, rolling green hills, then a hand slipping under blue water" },
       { src: "images/flamingo-in-the-garden-still-glass.jpg", alt: "Flamingo in the Garden still: a doctor seen through a glass of water in the palace garden" },
       { src: "images/flamingo-in-the-garden-still-doors.jpg", alt: "Flamingo in the Garden still: she runs through glowing doors decorated with flamingos" },
     ],
@@ -295,14 +304,21 @@ export const works: Work[] = [
     by: "Dir. Ge Gao",
     color: "#E7EAF4",
     poster: { src: "https://static.wixstatic.com/media/da8026_49bbcaf16a3c4c10969093ac4a62d429~mv2.jpg", alt: "Dive Into the Blue poster, short film scored by composer Yusi Liu" },
-    description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Film of the Month, Top Shorts, July 2023.",
+    description: "Dive Into the Blue (2023), short film, Dir. Ge Gao. Original music by composer Yusi Liu. Winner: Best Original Score – Short Film (Crystal Pine Award), International Sound & Film Music Festival.",
     synopsis: "After spine surgery in a country that isn't hers, a teenage girl slowly makes peace with her own body, with her mother, and with the water.",
-    highlight: "IMDb lists 14 award wins for the film. It screened at the Boston Asian American Film Festival and the Beijing Queer Film Festival.",
     links: [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/4LcwN3xRi7rQ3LSMiGoRDV" },
       { label: "Film on Instagram", href: "https://www.instagram.com/dive_into_the_blue_film" },
     ],
-    still: { src: "https://static.wixstatic.com/media/da8026_1efb50d552bd4a89967ef3521dbc1af9~mv2.jpg", alt: "Dive Into the Blue still, music by Yusi Liu" },
+    stills: [
+      { src: "images/dive-into-the-blue-still-1.jpg", alt: "Dive Into the Blue still: a girl plunges into a pool in a burst of bubbles, seen from underwater" },
+      { src: "images/dive-into-the-blue-still-2.jpg", alt: "Dive Into the Blue still: Lan and her mother in a doctor's examination room" },
+      { src: "images/dive-into-the-blue-still-3.jpg", alt: "Dive Into the Blue still: Lan's mother in the doorway of her dark bedroom as Lan sits at a lamp-lit desk" },
+    ],
+    stillsRatio: "1.85",
+    tracks: [
+      { title: "Diving into the Unknown", src: "audio/dive-into-the-blue-diving-into-the-unknown.m4a", length: "0:47", about: "Free, lush piano drifts with her as she swims beneath the blue water: the sound of the freedom she finds under the surface." },
+    ],
   },
   {
     slug: "paeonia",

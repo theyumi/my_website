@@ -11,6 +11,7 @@ export interface Laurel {
   festival: string;
   href: string; // festival or press source
   home?: number; // position on the front page
+  score?: boolean; // an award for the music itself, featured first on the awards page
 }
 
 export const laurelsFor = (slug: string) => laurels.filter((l) => l.work === slug);
@@ -19,6 +20,7 @@ export const winsFor = (slug: string) =>
   laurelsFor(slug).filter((l) => l.status === 'Winner').length;
 
 export const laurels: Laurel[] = [
+  { work: "dive-into-the-blue", status: "Winner", award: "Best Original Score – Short Film", festival: "Crystal Pine Award, International Sound & Film Music Festival", href: "https://www.instagram.com/p/DOSY_1uDIh1/", score: true },
   { work: "our-home", status: "Winner", award: "Best New Director", festival: "Palermo Independent International Film Festival, Italy", href: "http://iguangming.sznews.com/content/2025-08/07/content_31655635.htm", home: 3 },
   { work: "our-home", status: "Winner", award: "Best Asian Director", festival: "Moscow Asian Film Festival", href: "http://iguangming.sznews.com/content/2025-05/08/content_31561576.htm" },
   { work: "our-home", status: "Winner", award: "Best Emerging Director", festival: "Sweden International Film Festival", href: "https://www.chaozhou.gov.cn/ywdt/czyw/content/post_3953806.html" },

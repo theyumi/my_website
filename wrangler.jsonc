@@ -4,14 +4,14 @@
 {
   "name": "yusi-scoring-studio",
   "compatibility_date": "2026-11-01",
-  // Answers range requests for audio, so tracks can seek and play on iPhone.
+  // Answers range requests for audio and video, so they can seek and play on iPhone.
   "main": "./worker/index.js",
   "assets": {
     // Astro's build output.
     "directory": "./dist",
     "binding": "ASSETS",
-    // Only audio goes through worker/index.js; everything else is served as is.
-    "run_worker_first": ["/audio/*"],
+    // Only audio and video go through worker/index.js; everything else is served as is.
+    "run_worker_first": ["/audio/*", "/video/*"],
     // /about and /about.html both serve about.html
     "html_handling": "auto-trailing-slash"
   },

@@ -49,7 +49,7 @@ section{padding:clamp(64px,9vw,128px) 0}
 .kicker{display:flex;align-items:center;gap:14px;margin-bottom:22px}.kicker::before{content:"";width:44px;height:1.5px;background:var(--ink)}
 h2{margin:0;font-size:clamp(40px,6.6vw,104px);line-height:.92;letter-spacing:-.045em;font-weight:800}
 h2 i,h1 i{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-.lede{max-width:640px;font-size:20px;margin:24px 0 0}
+.lede{max-width:600px;font-size:17px;margin:20px 0 0}
 .headrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 
 /* poster */
@@ -105,13 +105,13 @@ a.laurel:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
 .chip{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--ink);background:transparent;font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .rows{border-top:1.5px solid var(--ink)}
-.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 28px;padding:18px 8px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
 a.row:hover{background:var(--c,var(--butter))}
-.row .y{flex:0 0 64px}.row .ti{flex:1 1 320px;font-size:clamp(26px,3.6vw,50px);font-weight:700;letter-spacing:-.035em;line-height:1}
+.row .y{flex:0 0 64px}.row .ti{flex:1 1 320px;font-size:clamp(22px,2.6vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1}
 .row .ti small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:.6em;letter-spacing:0;margin-left:12px;color:var(--soft)}
 .row .ty{flex:0 0 190px}.row .di{flex:0 1 240px;color:var(--soft)}
 .row .lw{flex:0 0 auto;background:var(--ink);color:var(--paper);padding:5px 10px;border-radius:999px}
-.row.plain{padding:14px 8px}.row.plain .ti{font-size:clamp(20px,2.2vw,28px)}
+.row.plain{padding:12px 8px}.row.plain .ti{font-size:clamp(18px,1.8vw,23px)}
 /* the filter chips hide rows with the hidden attribute; keep that over .row{display:flex} */
 [hidden]{display:none!important}
 /* concert pieces */

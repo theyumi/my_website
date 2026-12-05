@@ -167,7 +167,7 @@ export const works: Work[] = [
       { src: "images/under-the-thicket-still-elk.jpg", video: "video/under-the-thicket-elk.mp4", alt: "Under the Thicket clip: an elk grazing in a misty meadow, framed by dark leaves" },
     ],
     tracks: [
-      { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A lush, jazz-style opening texture paints the beauty of the Montana landscape." },
+      { title: "Under the Thicket (Extended Version)", src: "audio/under-the-thicket-extended.m4a", length: "2:37", about: "A jazz piano opening of rich harmonies that keep rising and falling, painting the beauty of the Montana landscape." },
     ],
   },
   {
@@ -259,7 +259,6 @@ export const works: Work[] = [
     links: [
       { label: "Get it on Steam", href: "https://store.steampowered.com/app/1786780/Batsumaru/" },
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/38UazjfUbPbLicdlgHo6Sc" },
-      { label: "Watch the trailer", href: "https://youtu.be/DvmEz1wI5ek" },
     ],
     tracks: [
       { title: "Batsumaru", src: "audio/batsumaru.m4a", length: "1:07", excerpt: "1:29–2:36", about: "Music that leaves plenty of room and space, cute and minimalist like the boxes that wiggle as you solve each puzzle." },
@@ -382,8 +381,9 @@ export const works: Work[] = [
     color: "#EDE9BD",
     poster: { src: "https://static.wixstatic.com/media/da8026_a25401808d4b4c67b543fe0efbf4f3b8~mv2.png", alt: "Foodie Adventure poster, game scored by composer Yusi Liu" },
     description: "Foodie Adventure (2023), game, Prod. Supernova Games. Original music by composer Yusi Liu.",
-    synopsis: "[ONE LINE ABOUT THE GAME AND THE MUSIC YOU WROTE FOR IT]",
+    synopsis: "A casual game from Supernova Games that sends players on a mouth-watering adventure through the world of food.",
     links: [
+      { label: "Watch on YouTube", href: "https://www.youtube.com/watch?v=DvmEz1wI5ek" },
       { label: "Supernova Games", href: "https://www.gamesupernova.com/" },
     ],
   },

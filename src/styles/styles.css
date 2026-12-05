@@ -81,6 +81,9 @@ a.laurel:hover{box-shadow:6px 6px 0 var(--ink);transform:translate(-3px,-3px)}
 .laurel .st{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:-112px;height:74px;display:flex;align-items:center;justify-content:center;max-width:92px}
 .laurel .aw{font-family:var(--serif);font-style:italic;font-size:27px;line-height:1.05;margin-top:40px}
 .laurel .fe{font-size:15px;font-weight:600;line-height:1.25}
+.laurel.real img{display:block;width:100%;max-width:230px;height:150px;object-fit:contain;margin-bottom:6px}
+.laurel.real .st{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.laurel.real .aw{margin-top:8px}
 .laurel .fi{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
 
 /* disciplines */

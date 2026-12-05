@@ -252,6 +252,9 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/38UazjfUbPbLicdlgHo6Sc" },
       { label: "Watch the trailer", href: "https://youtu.be/DvmEz1wI5ek" },
     ],
+    tracks: [
+      { title: "Batsumaru", src: "audio/batsumaru.m4a", length: "1:07", excerpt: "1:29–2:36", about: "From the game’s score, written to keep players company as they work through each board." },
+    ],
   },
   {
     slug: "my-wiggly-friend",

@@ -239,7 +239,10 @@ td.t small{font-family:var(--serif);font-style:italic;font-weight:400;color:var(
 .quote{font-family:var(--serif);font-style:italic;font-size:clamp(40px,5.6vw,84px);line-height:1;letter-spacing:-.02em;margin:0}
 .prose p{margin:0 0 18px;font-size:19px;max-width:620px}
 /* the About bio, a little smaller */
-.bio p{font-size:16.5px;margin-bottom:16px}
+.bio p{font-size:16px;line-height:1.55;margin-bottom:14px}
+/* the buttons sit at the bottom of the column, level with the bottom of the portrait */
+.bio{display:flex;flex-direction:column}
+.bio .btns{margin-top:auto;padding-top:18px}
 .links{display:flex;flex-direction:column;border-top:1.5px solid var(--ink)}
 .links a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 8px;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(24px,3vw,38px);font-weight:700;letter-spacing:-.03em}
 .links a:hover{background:var(--butter)}.links a span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;font-weight:400;text-transform:uppercase;color:var(--soft)}

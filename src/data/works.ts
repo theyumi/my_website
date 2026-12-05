@@ -362,7 +362,14 @@ export const works: Work[] = [
       { label: "Listen on Spotify", href: "https://open.spotify.com/album/1f7wFG1RqmxusxfzKcM7jq" },
       { label: "Watch the trailer", href: "https://www.youtube.com/watch?v=6_fmpfJgtsA" },
     ],
-    still: { src: "images/tulpa-still-1.jpg", alt: "Tulpa still: two teenage boys lie side by side under a mosquito net at night" },
+    stills: [
+      { src: "images/tulpa-still-2.jpg", alt: "Tulpa still: close-up of a teenage boy with his eyes closed" },
+      { src: "images/tulpa-still-3.jpg", alt: "Tulpa still: students in school uniforms crowd the sunlit windows of a classroom" },
+      { src: "images/tulpa-still-1.jpg", alt: "Tulpa still: two teenage boys lie side by side under a mosquito net at night" },
+    ],
+    tracks: [
+      { title: "Tulpa", src: "audio/tulpa.m4a", length: "0:50", excerpt: "1:30–2:20", about: "An excerpt from the score, which follows a lonely boy and the friend he imagines into being." },
+    ],
   },
   {
     slug: "foodie-adventure",
